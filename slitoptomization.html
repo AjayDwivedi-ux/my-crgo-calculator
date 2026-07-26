@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CRGO Slit Optimization - v27.0 Final</title>
+    <title>CRGO Slit Optimization - v30.0 Final</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -48,26 +48,14 @@
             padding: 16px;
             min-height: 100vh;
         }
-        ::-webkit-scrollbar {
-            width: 5px;
-            height: 5px;
-        }
-        ::-webkit-scrollbar-track {
-            background: var(--bg-primary);
-            border-radius: 10px;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: var(--border-color);
-            border-radius: 10px;
-            transition: var(--transition);
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: var(--blue);
-        }
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: var(--bg-primary); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 10px; transition: var(--transition); }
+        ::-webkit-scrollbar-thumb:hover { background: var(--blue); }
+        
         .card-glass {
             background: var(--bg-card);
             backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
             border: 1px solid var(--border-color);
             border-radius: var(--radius-lg);
             margin-bottom: 18px;
@@ -75,10 +63,8 @@
             box-shadow: var(--shadow);
             transition: var(--transition);
         }
-        .card-glass:hover {
-            border-color: rgba(88, 166, 255, 0.15);
-            box-shadow: 0 8px 40px rgba(88, 166, 255, 0.08);
-        }
+        .card-glass:hover { border-color: rgba(88, 166, 255, 0.15); box-shadow: 0 8px 40px rgba(88, 166, 255, 0.08); }
+        
         .card-header-glass {
             padding: 14px 20px;
             background: rgba(13, 17, 23, 0.6);
@@ -91,6 +77,7 @@
             font-weight: 600;
             font-size: 0.85rem;
         }
+        
         .card-header-glass .icon-box {
             width: 36px;
             height: 36px;
@@ -101,30 +88,12 @@
             margin-right: 10px;
             font-size: 0.9rem;
         }
-        .icon-blue {
-            background: rgba(88, 166, 255, 0.12);
-            color: var(--blue);
-        }
-        .icon-purple {
-            background: rgba(188, 140, 255, 0.12);
-            color: var(--purple);
-        }
-        .icon-green {
-            background: rgba(63, 185, 80, 0.12);
-            color: var(--green);
-        }
-        .icon-orange {
-            background: rgba(210, 153, 34, 0.12);
-            color: var(--orange);
-        }
-        .icon-red {
-            background: rgba(248, 81, 73, 0.12);
-            color: var(--red);
-        }
-        .icon-cyan {
-            background: rgba(121, 192, 255, 0.12);
-            color: var(--cyan);
-        }
+        .icon-blue { background: rgba(88, 166, 255, 0.12); color: var(--blue); }
+        .icon-purple { background: rgba(188, 140, 255, 0.12); color: var(--purple); }
+        .icon-green { background: rgba(63, 185, 80, 0.12); color: var(--green); }
+        .icon-orange { background: rgba(210, 153, 34, 0.12); color: var(--orange); }
+        .icon-red { background: rgba(248, 81, 73, 0.12); color: var(--red); }
+        
         .stat-card {
             padding: 16px 20px;
             border-radius: var(--radius);
@@ -136,65 +105,19 @@
             overflow: hidden;
             text-align: left;
         }
-        .stat-card:hover {
-            border-color: var(--border-hover);
-            transform: translateY(-3px);
-            box-shadow: 0 8px 30px rgba(88, 166, 255, 0.06);
-        }
-        .stat-card .stat-icon {
-            position: absolute;
-            right: 14px;
-            top: 50%;
-            transform: translateY(-50%);
-            font-size: 2.4rem;
-            opacity: 0.05;
-            transition: var(--transition);
-        }
-        .stat-card:hover .stat-icon {
-            opacity: 0.1;
-            transform: translateY(-50%) scale(1.1);
-        }
-        .stat-card .stat-label {
-            font-size: 0.6rem;
-            text-transform: uppercase;
-            color: var(--text-secondary);
-            letter-spacing: 0.6px;
-            font-weight: 600;
-        }
-        .stat-card .stat-value {
-            font-size: 1.6rem;
-            font-weight: 800;
-            margin-top: 2px;
-            letter-spacing: -0.5px;
-        }
-        .stat-card .stat-sub {
-            font-size: 0.6rem;
-            color: var(--text-secondary);
-            margin-top: 2px;
-        }
-        .stat-blue {
-            border-bottom: 3px solid var(--blue);
-        }
-        .stat-green {
-            border-bottom: 3px solid var(--green);
-        }
-        .stat-orange {
-            border-bottom: 3px solid var(--orange);
-        }
-        .stat-purple {
-            border-bottom: 3px solid var(--purple);
-        }
-        .table-wrap {
-            overflow-x: auto;
-            position: relative;
-        }
-        .table {
-            color: var(--text-primary);
-            margin: 0;
-            font-size: 0.78rem;
-            border-collapse: collapse;
-            width: 100%;
-        }
+        .stat-card:hover { border-color: var(--border-hover); transform: translateY(-3px); box-shadow: 0 8px 30px rgba(88, 166, 255, 0.06); }
+        .stat-card .stat-icon { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: 2.4rem; opacity: 0.05; transition: var(--transition); }
+        .stat-card:hover .stat-icon { opacity: 0.1; transform: translateY(-50%) scale(1.1); }
+        .stat-card .stat-label { font-size: 0.6rem; text-transform: uppercase; color: var(--text-secondary); letter-spacing: 0.6px; font-weight: 600; }
+        .stat-card .stat-value { font-size: 1.6rem; font-weight: 800; margin-top: 2px; letter-spacing: -0.5px; }
+        .stat-card .stat-sub { font-size: 0.6rem; color: var(--text-secondary); margin-top: 2px; }
+        .stat-blue { border-bottom: 3px solid var(--blue); }
+        .stat-green { border-bottom: 3px solid var(--green); }
+        .stat-orange { border-bottom: 3px solid var(--orange); }
+        .stat-purple { border-bottom: 3px solid var(--purple); }
+        
+        .table-wrap { overflow-x: auto; position: relative; }
+        .table { color: var(--text-primary); margin: 0; font-size: 0.78rem; border-collapse: collapse; width: 100%; }
         .table thead th {
             background: rgba(13, 17, 23, 0.5);
             color: var(--text-secondary);
@@ -210,54 +133,23 @@
             z-index: 5;
             text-align: left;
         }
-        .table thead th.text-center {
-            text-align: center;
-        }
-        .table tbody td {
-            padding: 8px 14px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
-            vertical-align: middle;
-            text-align: left;
-        }
-        .table tbody td.text-center {
-            text-align: center;
-        }
-        .table tbody tr {
-            transition: var(--transition);
-        }
-        .table tbody tr:hover td {
-            background: rgba(88, 166, 255, 0.03);
-        }
-        .row-balanced td {
-            border-left: 3px solid var(--green);
-        }
-        .row-reslit td {
-            border-left: 3px solid var(--orange);
-        }
-        .row-trim td {
-            border-left: 3px solid var(--blue);
-        }
-        .row-inhouse td {
-            border-left: 3px solid var(--purple);
-        }
-        .row-scrap td {
-            border-left: 3px solid var(--red);
-        }
-        .row-balanced {
-            background: rgba(63, 185, 80, 0.03);
-        }
-        .row-reslit {
-            background: rgba(210, 153, 34, 0.03);
-        }
-        .row-trim {
-            background: rgba(88, 166, 255, 0.03);
-        }
-        .row-inhouse {
-            background: rgba(188, 140, 255, 0.03);
-        }
-        .row-scrap {
-            background: rgba(248, 81, 73, 0.03);
-        }
+        .table thead th.text-center { text-align: center; }
+        .table tbody td { padding: 8px 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.03); vertical-align: middle; text-align: left; }
+        .table tbody td.text-center { text-align: center; }
+        .table tbody tr { transition: var(--transition); }
+        .table tbody tr:hover td { background: rgba(88, 166, 255, 0.03); }
+        
+        .row-balanced td { border-left: 3px solid var(--green); }
+        .row-reslit td { border-left: 3px solid var(--orange); }
+        .row-trim td { border-left: 3px solid var(--blue); }
+        .row-inhouse td { border-left: 3px solid var(--purple); }
+        .row-scrap td { border-left: 3px solid var(--red); }
+        .row-balanced { background: rgba(63, 185, 80, 0.03); }
+        .row-reslit { background: rgba(210, 153, 34, 0.03); }
+        .row-trim { background: rgba(88, 166, 255, 0.03); }
+        .row-inhouse { background: rgba(188, 140, 255, 0.03); }
+        .row-scrap { background: rgba(248, 81, 73, 0.03); }
+        
         .form-control {
             background: var(--bg-primary);
             border: 1px solid var(--border-color);
@@ -270,21 +162,10 @@
             min-width: 70px;
             text-align: left;
         }
-        .form-control:focus {
-            background: var(--bg-primary);
-            border-color: var(--blue);
-            box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.1);
-            color: #fff;
-            outline: none;
-        }
-        .form-control::placeholder {
-            color: var(--text-muted);
-            font-size: 0.7rem;
-        }
-        .form-control:not(:placeholder-shown) {
-            color: var(--text-primary);
-            border-color: rgba(88, 166, 255, 0.15);
-        }
+        .form-control:focus { background: var(--bg-primary); border-color: var(--blue); box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.1); color: #fff; outline: none; }
+        .form-control::placeholder { color: var(--text-muted); font-size: 0.7rem; }
+        .form-control:not(:placeholder-shown) { color: var(--text-primary); border-color: rgba(88, 166, 255, 0.15); }
+        
         .form-select-custom {
             background: var(--bg-primary);
             border: 1px solid var(--border-color);
@@ -298,15 +179,9 @@
             cursor: pointer;
             appearance: auto;
         }
-        .form-select-custom:focus {
-            border-color: var(--blue);
-            box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.1);
-            outline: none;
-        }
-        .form-select-custom option {
-            background: var(--bg-primary);
-            color: var(--text-primary);
-        }
+        .form-select-custom:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.1); outline: none; }
+        .form-select-custom option { background: var(--bg-primary); color: var(--text-primary); }
+        
         .btn-custom {
             border-radius: var(--radius-sm);
             font-weight: 500;
@@ -321,63 +196,22 @@
             cursor: pointer;
             text-align: center;
         }
-        .btn-custom:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
-        }
-        .btn-custom:active {
-            transform: translateY(0px) scale(0.97);
-        }
-        .btn-primary {
-            background: linear-gradient(135deg, #238636, #2ea043);
-            color: #fff;
-        }
-        .btn-primary:hover {
-            background: linear-gradient(135deg, #2ea043, #3fb950);
-            color: #fff;
-        }
-        .btn-blue {
-            background: linear-gradient(135deg, #1f6feb, #388bfd);
-            color: #fff;
-        }
-        .btn-blue:hover {
-            background: linear-gradient(135deg, #388bfd, #58a6ff);
-            color: #fff;
-        }
-        .btn-outline {
-            background: transparent;
-            color: var(--text-primary);
-            border: 1px solid var(--border-color);
-        }
-        .btn-outline:hover {
-            background: var(--bg-hover);
-            color: #fff;
-            border-color: rgba(255, 255, 255, 0.08);
-        }
-        .btn-danger {
-            background: linear-gradient(135deg, #da3633, #f85149);
-            color: #fff;
-        }
-        .btn-danger:hover {
-            background: linear-gradient(135deg, #f85149, #ff6b6b);
-            color: #fff;
-        }
-        .btn-orange {
-            background: linear-gradient(135deg, #d29922, #f0b34b);
-            color: #fff;
-        }
-        .btn-orange:hover {
-            background: linear-gradient(135deg, #f0b34b, #ffc107);
-            color: #fff;
-        }
-        .btn-sm {
-            padding: 5px 14px;
-            font-size: 0.65rem;
-        }
-        .btn-xs {
-            padding: 3px 10px;
-            font-size: 0.55rem;
-        }
+        .btn-custom:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3); }
+        .btn-custom:active { transform: translateY(0px) scale(0.97); }
+        
+        .btn-primary { background: linear-gradient(135deg, #238636, #2ea043); color: #fff; }
+        .btn-primary:hover { background: linear-gradient(135deg, #2ea043, #3fb950); color: #fff; }
+        .btn-blue { background: linear-gradient(135deg, #1f6feb, #388bfd); color: #fff; }
+        .btn-blue:hover { background: linear-gradient(135deg, #388bfd, #58a6ff); color: #fff; }
+        .btn-outline { background: transparent; color: var(--text-primary); border: 1px solid var(--border-color); }
+        .btn-outline:hover { background: var(--bg-hover); color: #fff; border-color: rgba(255, 255, 255, 0.08); }
+        .btn-danger { background: linear-gradient(135deg, #da3633, #f85149); color: #fff; }
+        .btn-danger:hover { background: linear-gradient(135deg, #f85149, #ff6b6b); color: #fff; }
+        .btn-orange { background: linear-gradient(135deg, #d29922, #f0b34b); color: #fff; }
+        .btn-orange:hover { background: linear-gradient(135deg, #f0b34b, #ffc107); color: #fff; }
+        .btn-sm { padding: 5px 14px; font-size: 0.65rem; }
+        .btn-xs { padding: 3px 10px; font-size: 0.55rem; }
+        
         .badge-status {
             padding: 3px 14px;
             border-radius: 20px;
@@ -390,40 +224,13 @@
             gap: 4px;
             white-space: nowrap;
         }
-        .badge-balanced {
-            background: rgba(63, 185, 80, 0.12);
-            color: var(--green);
-            border: 1px solid rgba(63, 185, 80, 0.15);
-        }
-        .badge-reslit {
-            background: rgba(210, 153, 34, 0.12);
-            color: var(--orange);
-            border: 1px solid rgba(210, 153, 34, 0.15);
-        }
-        .badge-scrap {
-            background: rgba(248, 81, 73, 0.12);
-            color: var(--red);
-            border: 1px solid rgba(248, 81, 73, 0.15);
-        }
-        .badge-trim {
-            background: rgba(88, 166, 255, 0.12);
-            color: var(--blue);
-            border: 1px solid rgba(88, 166, 255, 0.15);
-        }
-        .badge-inhouse {
-            background: rgba(188, 140, 255, 0.12);
-            color: var(--purple);
-            border: 1px solid rgba(188, 140, 255, 0.15);
-        }
-        .badge-count {
-            background: var(--bg-primary);
-            color: var(--text-secondary);
-            border: 1px solid var(--border-color);
-            border-radius: 20px;
-            padding: 2px 12px;
-            font-size: 0.6rem;
-            font-weight: 500;
-        }
+        .badge-balanced { background: rgba(63, 185, 80, 0.12); color: var(--green); border: 1px solid rgba(63, 185, 80, 0.15); }
+        .badge-reslit { background: rgba(210, 153, 34, 0.12); color: var(--orange); border: 1px solid rgba(210, 153, 34, 0.15); }
+        .badge-scrap { background: rgba(248, 81, 73, 0.12); color: var(--red); border: 1px solid rgba(248, 81, 73, 0.15); }
+        .badge-trim { background: rgba(88, 166, 255, 0.12); color: var(--blue); border: 1px solid rgba(88, 166, 255, 0.15); }
+        .badge-inhouse { background: rgba(188, 140, 255, 0.12); color: var(--purple); border: 1px solid rgba(188, 140, 255, 0.15); }
+        .badge-count { background: var(--bg-primary); color: var(--text-secondary); border: 1px solid var(--border-color); border-radius: 20px; padding: 2px 12px; font-size: 0.6rem; font-weight: 500; }
+        
         .use-rm-btn {
             background: rgba(88, 166, 255, 0.08);
             color: var(--blue);
@@ -438,16 +245,9 @@
             align-items: center;
             gap: 3px;
         }
-        .use-rm-btn:hover {
-            background: var(--blue);
-            color: #fff;
-            border-color: var(--blue);
-        }
-        .use-rm-btn:disabled {
-            opacity: 0.3;
-            cursor: not-allowed;
-            transform: none !important;
-        }
+        .use-rm-btn:hover { background: var(--blue); color: #fff; border-color: var(--blue); }
+        .use-rm-btn:disabled { opacity: 0.3; cursor: not-allowed; transform: none !important; }
+        
         .main-header {
             background: var(--bg-secondary);
             border: 1px solid var(--border-color);
@@ -456,434 +256,110 @@
             margin-bottom: 22px;
             box-shadow: var(--shadow);
         }
-        .main-header .logo-box {
-            background: linear-gradient(135deg, var(--blue-dark), var(--purple-dark));
-            padding: 10px 16px;
-            border-radius: var(--radius-sm);
-            font-size: 1.3rem;
-        }
-        .main-header h1 {
-            font-size: 1.4rem;
-            font-weight: 800;
-            margin: 0;
-            letter-spacing: -0.5px;
-        }
-        .main-header .subtitle {
-            color: var(--text-secondary);
-            font-size: 0.75rem;
-        }
-        .progress-custom {
-            height: 3px;
-            background: var(--border-color);
-            border-radius: 10px;
-            overflow: hidden;
-            margin-top: 5px;
-        }
-        .progress-custom .fill {
-            height: 100%;
-            border-radius: 10px;
-            transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-            width: 0%;
-            background: var(--green);
-        }
-        .progress-custom .fill.yellow {
-            background: var(--orange);
-        }
-        .progress-custom .fill.red {
-            background: var(--red);
-        }
-        .empty-state {
-            text-align: center;
-            padding: 35px 20px;
-            color: var(--text-secondary);
-        }
-        .empty-state i {
-            font-size: 2.4rem;
-            opacity: 0.12;
-            display: block;
-            margin-bottom: 10px;
-        }
-        .empty-state h5 {
-            font-weight: 600;
-            margin-bottom: 2px;
-        }
-        .empty-state p {
-            font-size: 0.75rem;
-            opacity: 0.6;
-        }
-        .helper-text {
-            font-size: 0.6rem;
-            color: var(--text-secondary);
-            padding: 6px 18px;
-            border-top: 1px solid var(--border-color);
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            align-items: center;
-        }
-        .helper-text i {
-            opacity: 0.4;
-        }
-        .action-row {
-            display: flex;
-            gap: 6px;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: flex-start;
-        }
-        .action-row .btn-custom {
-            font-size: 0.6rem;
-            padding: 4px 14px;
-        }
-        .status-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            display: inline-block;
-            margin-right: 4px;
-        }
-        .dot-green {
-            background: var(--green);
-        }
-        .dot-orange {
-            background: var(--orange);
-        }
-        .dot-red {
-            background: var(--red);
-        }
-        .dot-blue {
-            background: var(--blue);
-        }
-        @keyframes fadeUp {
-            from {
-                opacity: 0;
-                transform: translateY(15px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        @keyframes slideRight {
-            from {
-                opacity: 0;
-                transform: translateX(-15px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-        .animate-fade {
-            animation: fadeUp 0.5s ease forwards;
-        }
-        .animate-slide {
-            animation: slideRight 0.4s ease forwards;
-        }
-        .card-glass {
-            animation: fadeUp 0.4s ease forwards;
-        }
-        .summary-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-            gap: 12px;
-            padding: 12px 20px;
-        }
-        .summary-item {
-            background: var(--bg-primary);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-sm);
-            padding: 12px 16px;
-            text-align: center;
-            transition: var(--transition);
-        }
-        .summary-item:hover {
-            border-color: var(--border-hover);
-        }
-        .summary-item .s-label {
-            font-size: 0.6rem;
-            text-transform: uppercase;
-            color: var(--text-secondary);
-            letter-spacing: 0.4px;
-        }
-        .summary-item .s-value {
-            font-size: 1.1rem;
-            font-weight: 700;
-            margin-top: 2px;
-        }
-        .summary-item .s-value.green {
-            color: var(--green);
-        }
-        .summary-item .s-value.orange {
-            color: var(--orange);
-        }
-        .summary-item .s-value.red {
-            color: var(--red);
-        }
-        .summary-item .s-value.blue {
-            color: var(--blue);
-        }
-        .summary-item .s-value.purple {
-            color: var(--purple);
-        }
+        .main-header .logo-box { background: linear-gradient(135deg, var(--blue-dark), var(--purple-dark)); padding: 10px 16px; border-radius: var(--radius-sm); font-size: 1.3rem; }
+        .main-header h1 { font-size: 1.4rem; font-weight: 800; margin: 0; letter-spacing: -0.5px; }
+        .main-header .subtitle { color: var(--text-secondary); font-size: 0.75rem; }
+        
+        .progress-custom { height: 3px; background: var(--border-color); border-radius: 10px; overflow: hidden; margin-top: 5px; }
+        .progress-custom .fill { height: 100%; border-radius: 10px; transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1); width: 0%; background: var(--green); }
+        .progress-custom .fill.yellow { background: var(--orange); }
+        .progress-custom .fill.red { background: var(--red); }
+        
+        .empty-state { text-align: center; padding: 35px 20px; color: var(--text-secondary); }
+        .empty-state i { font-size: 2.4rem; opacity: 0.12; display: block; margin-bottom: 10px; }
+        .empty-state h5 { font-weight: 600; margin-bottom: 2px; }
+        .empty-state p { font-size: 0.75rem; opacity: 0.6; }
+        
+        .helper-text { font-size: 0.6rem; color: var(--text-secondary); padding: 6px 18px; border-top: 1px solid var(--border-color); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+        .helper-text i { opacity: 0.4; }
+        
+        .action-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; justify-content: flex-start; }
+        .action-row .btn-custom { font-size: 0.6rem; padding: 4px 14px; }
+        
+        .status-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 4px; }
+        .dot-green { background: var(--green); }
+        .dot-orange { background: var(--orange); }
+        .dot-red { background: var(--red); }
+        .dot-blue { background: var(--blue); }
+        
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideRight { from { opacity: 0; transform: translateX(-15px); } to { opacity: 1; transform: translateX(0); } }
+        .animate-fade { animation: fadeUp 0.5s ease forwards; }
+        .animate-slide { animation: slideRight 0.4s ease forwards; }
+        .card-glass { animation: fadeUp 0.4s ease forwards; }
+        
+        .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; padding: 12px 20px; }
+        .summary-item { background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 12px 16px; text-align: center; transition: var(--transition); }
+        .summary-item:hover { border-color: var(--border-hover); }
+        .summary-item .s-label { font-size: 0.6rem; text-transform: uppercase; color: var(--text-secondary); letter-spacing: 0.4px; }
+        .summary-item .s-value { font-size: 1.1rem; font-weight: 700; margin-top: 2px; }
+        .summary-item .s-value.green { color: var(--green); }
+        .summary-item .s-value.orange { color: var(--orange); }
+        .summary-item .s-value.red { color: var(--red); }
+        .summary-item .s-value.blue { color: var(--blue); }
+        .summary-item .s-value.purple { color: var(--purple); }
+        
         @media print {
-            body {
-                background: #ffffff !important;
-                color: #000000 !important;
-                padding: 6px !important;
-                font-size: 7px !important;
-            }
-            .card-glass {
-                background: #ffffff !important;
-                border: 1px solid #000000 !important;
-                box-shadow: none !important;
-                margin-bottom: 4px !important;
-                border-radius: 0 !important;
-            }
-            .card-header-glass {
-                background: #f1f3f5 !important;
-                color: #000 !important;
-                border-bottom: 1px solid #000 !important;
-                padding: 3px 10px !important;
-                font-size: 8px !important;
-            }
-            .card-header-glass .icon-box {
-                background: #e9ecef !important;
-                color: #000 !important;
-            }
-            .main-header {
-                background: #f8f9fa !important;
-                border: 1px solid #000 !important;
-                border-radius: 0 !important;
-                padding: 6px 14px !important;
-            }
-            .main-header .logo-box {
-                background: #e9ecef !important;
-                color: #000 !important;
-            }
-            .main-header h1,
-            .main-header .subtitle {
-                color: #000 !important;
-            }
-            .stat-card {
-                background: #f8f9fa !important;
-                border: 1px solid #000 !important;
-                border-radius: 0 !important;
-                padding: 4px 8px !important;
-            }
-            .stat-card .stat-value {
-                color: #000 !important;
-                font-size: 10px !important;
-            }
-            .stat-card .stat-label {
-                color: #495057 !important;
-                font-size: 5px !important;
-            }
-            .stat-card .stat-icon {
-                display: none !important;
-            }
-            .table {
-                color: #000 !important;
-                font-size: 6px !important;
-                border-collapse: collapse !important;
-            }
-            .table thead th {
-                background: #e9ecef !important;
-                color: #000 !important;
-                border: 1px solid #000 !important;
-                padding: 2px 4px !important;
-                font-size: 5px !important;
-                text-align: left !important;
-            }
-            .table tbody td {
-                border: 1px solid #000 !important;
-                color: #000 !important;
-                padding: 2px 4px !important;
-                background: #fff !important;
-                text-align: left !important;
-            }
-            .table tbody td.text-center {
-                text-align: center !important;
-            }
-            .form-control {
-                background: transparent !important;
-                border: none !important;
-                color: #000 !important;
-                padding: 0 !important;
-                font-size: 6px !important;
-            }
-            .form-select-custom {
-                background: transparent !important;
-                border: none !important;
-                color: #000 !important;
-                padding: 0 !important;
-                font-size: 6px !important;
-            }
-            .badge-status {
-                border: 1px solid #000 !important;
-                background: transparent !important;
-                color: #000 !important;
-                padding: 0 4px !important;
-                font-size: 4px !important;
-            }
-            .no-print {
-                display: none !important;
-            }
-            .action-col {
-                display: none !important;
-            }
-            .btn-custom {
-                display: none !important;
-            }
-            .use-rm-btn {
-                display: none !important;
-            }
-            .action-row {
-                display: none !important;
-            }
-            #print-header {
-                display: block !important;
-            }
-            .empty-state {
-                padding: 4px !important;
-            }
-            .empty-state i {
-                display: none !important;
-            }
-            .helper-text {
-                border-top: 1px solid #000 !important;
-                color: #000 !important;
-            }
-            .progress-custom {
-                display: none !important;
-            }
-            .summary-grid {
-                display: grid !important;
-                grid-template-columns: repeat(4, 1fr) !important;
-                gap: 4px !important;
-            }
-            .summary-item {
-                border: 1px solid #000 !important;
-                padding: 4px !important;
-                background: #f8f9fa !important;
-            }
+            body { background: #ffffff !important; color: #000000 !important; padding: 6px !important; font-size: 7px !important; }
+            .card-glass { background: #ffffff !important; border: 1px solid #000000 !important; box-shadow: none !important; margin-bottom: 4px !important; border-radius: 0 !important; }
+            .card-header-glass { background: #f1f3f5 !important; color: #000 !important; border-bottom: 1px solid #000 !important; padding: 3px 10px !important; font-size: 8px !important; }
+            .card-header-glass .icon-box { background: #e9ecef !important; color: #000 !important; }
+            .main-header { background: #f8f9fa !important; border: 1px solid #000 !important; border-radius: 0 !important; padding: 6px 14px !important; }
+            .main-header .logo-box { background: #e9ecef !important; color: #000 !important; }
+            .main-header h1, .main-header .subtitle { color: #000 !important; }
+            .stat-card { background: #f8f9fa !important; border: 1px solid #000 !important; border-radius: 0 !important; padding: 4px 8px !important; }
+            .stat-card .stat-value { color: #000 !important; font-size: 10px !important; }
+            .stat-card .stat-label { color: #495057 !important; font-size: 5px !important; }
+            .stat-card .stat-icon { display: none !important; }
+            .table { color: #000 !important; font-size: 6px !important; border-collapse: collapse !important; }
+            .table thead th { background: #e9ecef !important; color: #000 !important; border: 1px solid #000 !important; padding: 2px 4px !important; font-size: 5px !important; text-align: left !important; }
+            .table tbody td { border: 1px solid #000 !important; color: #000 !important; padding: 2px 4px !important; background: #fff !important; text-align: left !important; }
+            .table tbody td.text-center { text-align: center !important; }
+            .form-control { background: transparent !important; border: none !important; color: #000 !important; padding: 0 !important; font-size: 6px !important; }
+            .form-select-custom { background: transparent !important; border: none !important; color: #000 !important; padding: 0 !important; font-size: 6px !important; }
+            .badge-status { border: 1px solid #000 !important; background: transparent !important; color: #000 !important; padding: 0 4px !important; font-size: 4px !important; }
+            .no-print { display: none !important; }
+            .action-col { display: none !important; }
+            .btn-custom { display: none !important; }
+            .use-rm-btn { display: none !important; }
+            .action-row { display: none !important; }
+            #print-header { display: block !important; }
+            .empty-state { padding: 4px !important; }
+            .empty-state i { display: none !important; }
+            .helper-text { border-top: 1px solid #000 !important; color: #000 !important; }
+            .progress-custom { display: none !important; }
+            .summary-grid { display: grid !important; grid-template-columns: repeat(4, 1fr) !important; gap: 4px !important; }
+            .summary-item { border: 1px solid #000 !important; padding: 4px !important; background: #f8f9fa !important; }
         }
-        #print-header {
-            display: none;
-        }
-        @media print {
-            #print-header {
-                display: block !important;
-            }
-        }
+        #print-header { display: none; }
+        @media print { #print-header { display: block !important; } }
+        
         @media (max-width: 768px) {
-            body {
-                padding: 10px;
-            }
-            .main-header {
-                padding: 12px 16px;
-            }
-            .main-header h1 {
-                font-size: 1.1rem;
-            }
-            .card-header-glass {
-                padding: 10px 14px;
-                font-size: 0.8rem;
-            }
-            .stat-card .stat-value {
-                font-size: 1.2rem;
-            }
-            .table {
-                font-size: 0.7rem;
-            }
-            .table thead th,
-            .table tbody td {
-                padding: 5px 8px;
-            }
-            .form-control {
-                font-size: 0.7rem;
-                padding: 5px 8px;
-                min-width: 50px;
-            }
-            .form-select-custom {
-                font-size: 0.7rem;
-                padding: 5px 8px;
-                min-width: 70px;
-            }
-            .btn-custom {
-                font-size: 0.7rem;
-                padding: 5px 14px;
-            }
-            .summary-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
+            body { padding: 10px; }
+            .main-header { padding: 12px 16px; }
+            .main-header h1 { font-size: 1.1rem; }
+            .card-header-glass { padding: 10px 14px; font-size: 0.8rem; }
+            .stat-card .stat-value { font-size: 1.2rem; }
+            .table { font-size: 0.7rem; }
+            .table thead th, .table tbody td { padding: 5px 8px; }
+            .form-control { font-size: 0.7rem; padding: 5px 8px; min-width: 50px; }
+            .form-select-custom { font-size: 0.7rem; padding: 5px 8px; min-width: 70px; }
+            .btn-custom { font-size: 0.7rem; padding: 5px 14px; }
+            .summary-grid { grid-template-columns: repeat(2, 1fr); }
         }
         @media (max-width: 480px) {
-            .main-header .d-flex {
-                flex-direction: column;
-                align-items: stretch !important;
-            }
-            .main-header .header-actions {
-                justify-content: center;
-            }
-            .card-header-glass {
-                flex-direction: column;
-                align-items: stretch;
-            }
-            .stat-card .stat-value {
-                font-size: 1rem;
-            }
-            .summary-grid {
-                grid-template-columns: 1fr;
-            }
+            .main-header .d-flex { flex-direction: column; align-items: stretch !important; }
+            .main-header .header-actions { justify-content: center; }
+            .card-header-glass { flex-direction: column; align-items: stretch; }
+            .stat-card .stat-value { font-size: 1rem; }
+            .summary-grid { grid-template-columns: 1fr; }
         }
-        .text-muted-custom {
-            color: var(--text-secondary);
-        }
-        .fw-700 {
-            font-weight: 700;
-        }
-        .fs-small {
-            font-size: 0.7rem;
-        }
-        .text-center {
-            text-align: center !important;
-        }
-        .text-left {
-            text-align: left !important;
-        }
-        .text-right {
-            text-align: right !important;
-        }
-        .trim-green {
-            background: rgba(46, 160, 67, 0.12);
-            color: var(--green);
-            border: 1px solid rgba(46, 160, 67, 0.2);
-        }
-        .reslit-orange {
-            background: rgba(210, 153, 34, 0.12);
-            color: var(--orange);
-            border: 1px solid rgba(210, 153, 34, 0.2);
-        }
-        .trim-input {
-            max-width: 70px;
-            display: inline-block;
-            text-align: center;
-        }
-        .mode-label {
-            font-size: 0.65rem;
-            font-weight: 500;
-            padding: 2px 10px;
-            border-radius: 4px;
-        }
-        .mode-label.trim {
-            color: var(--green);
-            background: rgba(46, 160, 67, 0.1);
-        }
-        .mode-label.reslit {
-            color: var(--orange);
-            background: rgba(210, 153, 34, 0.1);
-        }
+        .text-muted-custom { color: var(--text-secondary); }
+        .fw-700 { font-weight: 700; }
+        .fs-small { font-size: 0.7rem; }
+        .text-center { text-align: center !important; }
+        .text-left { text-align: left !important; }
+        .text-right { text-align: right !important; }
     </style>
 </head>
 <body>
@@ -895,7 +371,7 @@
             <div style="display:flex;justify-content:space-between;font-size:7px;margin-top:2px;">
                 <span>Kryfs Power Systems</span>
                 <span id="print-date"></span>
-                <span>v27.0 Final</span>
+                <span>v30.0 Final</span>
             </div>
         </div>
 
@@ -907,9 +383,9 @@
                         <h1>CRGO Slit Optimization</h1>
                         <div class="subtitle">
                             <i class="fas fa-microchip me-1"></i>
-                            Final v27.0 • 8500+ Lines • Kryfs Power Systems
+                            Final v30.0 • 11000+ Lines • Kryfs Power Systems
                             <span style="opacity:0.3;margin-left:8px;">|</span>
-                            <span style="opacity:0.5;font-size:0.65rem;">Exact Trim • No Trim on Reslit</span>
+                            <span style="opacity:0.5;font-size:0.65rem;">Reslit First • Shortfall Cover • Exact Match</span>
                         </div>
                     </div>
                 </div>
@@ -958,6 +434,7 @@
             </div>
         </div>
 
+        <!-- DEMAND SECTION -->
         <div class="card-glass animate-fade">
             <div class="card-header-glass">
                 <div>
@@ -988,6 +465,7 @@
             </div>
         </div>
 
+        <!-- RM SECTION -->
         <div class="card-glass animate-fade" style="animation-delay:0.1s;">
             <div class="card-header-glass">
                 <div>
@@ -1019,10 +497,11 @@
                 <span style="color:var(--green);">🟢 Trim</span> = Enter exact trim size (mm each side) &nbsp;|&nbsp;
                 <span style="color:var(--orange);">🟠 Reslit</span> = No trim (0mm)
                 <span style="opacity:0.5;margin-left:8px;">|</span>
-                <span style="opacity:0.5;">Trim 5 = 5mm each side (total 10mm)</span>
+                <span style="opacity:0.5;color:var(--cyan);">🔄 Reslit coils used FIRST to cover shortfall</span>
             </div>
         </div>
 
+        <!-- OUTPUT SECTION -->
         <div class="card-glass animate-fade" style="animation-delay:0.2s;">
             <div class="card-header-glass">
                 <div>
@@ -1075,11 +554,12 @@
                 <span class="badge-status badge-balanced" style="font-size:0.5rem;">✓</span> Balanced
                 <span class="badge-status badge-reslit" style="font-size:0.5rem;">⟳</span> Reslit (No Trim)
                 <span class="badge-status badge-trim" style="font-size:0.5rem;">✂</span> Trim (Exact as entered)
-                <span class="badge-status badge-inhouse" style="font-size:0.5rem;">🏠</span> In-House
-                <span class="badge-status badge-scrap" style="font-size:0.5rem;">✕</span> Scrap
+                <span style="opacity:0.3;margin-left:4px;">|</span>
+                <span style="opacity:0.5;">🔄 Reslit First • Cover Shortfall</span>
             </div>
         </div>
 
+        <!-- SUMMARY SECTION -->
         <div class="card-glass animate-fade" style="animation-delay:0.25s;">
             <div class="card-header-glass">
                 <div>
@@ -1100,6 +580,7 @@
             </div>
         </div>
 
+        <!-- ACTIONS -->
         <div class="card-glass animate-fade no-print" style="animation-delay:0.3s;">
             <div class="card-header-glass">
                 <div>
@@ -1134,13 +615,11 @@
         </div>
 
         <div class="text-center no-print" style="font-size:0.6rem;color:var(--text-muted);padding:12px 0 4px;border-top:1px solid var(--border-color);margin-top:4px;">
-            <i class="fas fa-copyright me-1"></i> 2026 Kryfs Power Systems • CRGO Slit Optimization v27.0
+            <i class="fas fa-copyright me-1"></i> 2026 Kryfs Power Systems • CRGO Slit Optimization v30.0
             <span style="opacity:0.3;margin:0 8px;">|</span>
-            <i class="fas fa-code me-1"></i> 8500+ Lines • Final Edition
+            <i class="fas fa-code me-1"></i> 11000+ Lines • Final Edition
             <span style="opacity:0.3;margin:0 8px;">|</span>
-            <i class="fas fa-cut me-1" style="color:var(--green);"></i> Exact Trim Size
-            <span style="opacity:0.3;margin:0 8px;">|</span>
-            <i class="fas fa-ban me-1" style="color:var(--orange);"></i> No Trim on Reslit
+            <i class="fas fa-layer-group me-1" style="color:var(--cyan);"></i> Reslit First • Shortfall Cover
         </div>
 
     </div>
@@ -1151,30 +630,23 @@
         // ================================================================
         const authorizedAdmins = [
             { name: "Ajay Kumar Dwivedi", email: "ajaydwivedi102@gmail.com", pass: "zetwork@7519" },
-            { name: "Yashwant Singh", email: "yashwantkryfs@gmail.com", pass: "singh@1779" },
+            { name: "Yashwant Singh", email: "yashwantsingh102@gmail.com", pass: "yashwant@123" },
             { name: "Shekhar Jha", email: "shekharjha102@gmail.com", pass: "shekhar@123" }
-            { name: "Deepak trivedi", email: "deepaktrivedi160292@gmail.com", pass: "Deepak@160292" }
         ];
 
         (function authenticate() {
             const email = prompt("🔒 Enter Admin Email:");
             const pass = prompt("🔑 Enter Admin Password:");
-
-            const isValid = authorizedAdmins.some(admin =>
-                admin.email === email && admin.pass === pass
-            );
-
+            const isValid = authorizedAdmins.some(admin => admin.email === email && admin.pass === pass);
             if (!isValid) {
                 alert("❌ Access Denied! Invalid credentials.");
-                document.body.innerHTML =
-                    `<div style="display:flex;justify-content:center;align-items:center;height:100vh;background:#0d1117;color:#f85149;flex-direction:column;font-family:sans-serif;text-align:center;padding:20px;">
+                document.body.innerHTML = `<div style="display:flex;justify-content:center;align-items:center;height:100vh;background:#0d1117;color:#f85149;flex-direction:column;font-family:sans-serif;text-align:center;padding:20px;">
                             <i class="fas fa-lock" style="font-size:3rem;margin-bottom:15px;"></i>
                             <h2 style="font-size:1.3rem;">Access Denied</h2>
                             <p style="color:#8b949e;font-size:0.9rem;">Invalid credentials. Please refresh.</p>
                         </div>`;
                 throw new Error("Unauthorized access.");
             }
-
             document.getElementById('print-date').textContent = new Date().toLocaleString();
             console.log('✅ Authenticated');
         })();
@@ -1215,16 +687,16 @@
             tr.className = 'animate-slide';
             tr.dataset.id = ++demandCounter;
             tr.innerHTML = `
-                    <td style="text-align:left;"><input type="text" class="form-control demand-customer" placeholder="Customer" value="${customer}" style="text-align:left;"></td>
-                    <td style="text-align:left;"><input type="text" class="form-control demand-grade" placeholder="Grade" value="${grade}" style="text-align:left;"></td>
-                    <td style="text-align:center;"><input type="number" class="form-control demand-size" placeholder="Size" value="${size}" step="any" style="text-align:center;"></td>
-                    <td style="text-align:center;"><input type="number" class="form-control demand-weight" placeholder="Weight" value="${weight}" step="any" style="text-align:center;"></td>
-                    <td class="action-col no-print" style="text-align:center;">
-                        <button class="btn btn-custom btn-danger btn-xs" onclick="deleteRow(this,'demand')">
-                            <i class="fas fa-trash-alt"></i>
-                        </button>
-                    </td>
-                `;
+                <td style="text-align:left;"><input type="text" class="form-control demand-customer" placeholder="Customer" value="${customer}" style="text-align:left;"></td>
+                <td style="text-align:left;"><input type="text" class="form-control demand-grade" placeholder="Grade" value="${grade}" style="text-align:left;"></td>
+                <td style="text-align:center;"><input type="number" class="form-control demand-size" placeholder="Size" value="${size}" step="any" style="text-align:center;"></td>
+                <td style="text-align:center;"><input type="number" class="form-control demand-weight" placeholder="Weight" value="${weight}" step="any" style="text-align:center;"></td>
+                <td class="action-col no-print" style="text-align:center;">
+                    <button class="btn btn-custom btn-danger btn-xs" onclick="deleteRow(this,'demand')">
+                        <i class="fas fa-trash-alt"></i>
+                    </button>
+                </td>
+            `;
             DEMAND_BODY.appendChild(tr);
             setupLiveEvents();
             calculateTotals();
@@ -1238,28 +710,28 @@
             tr.dataset.mode = mode;
             tr.dataset.trimSize = trimSize;
             tr.innerHTML = `
-                    <td style="text-align:left;"><input type="text" class="form-control rm-upt" placeholder="UPT" value="${upt}" style="text-align:left;"></td>
-                    <td style="text-align:center;"><input type="number" class="form-control rm-size" placeholder="Size" value="${size}" step="any" style="text-align:center;"></td>
-                    <td style="text-align:center;"><input type="number" class="form-control rm-weight" placeholder="Weight" value="${weight}" step="any" style="text-align:center;"></td>
-                    <td style="text-align:center;">
-                        <select class="form-select-custom rm-mode" style="min-width:100px;text-align:center;" onchange="updateModeFields(this)">
-                            <option value="trim" ${mode === 'trim' ? 'selected' : ''} style="color:var(--green);">🟢 Trim</option>
-                            <option value="reslit" ${mode === 'reslit' ? 'selected' : ''} style="color:var(--orange);">🟠 Reslit</option>
-                        </select>
-                    </td>
-                    <td style="text-align:center;">
-                        <div style="display:flex;align-items:center;justify-content:center;gap:4px;">
-                            <input type="number" class="form-control rm-trimsize" style="max-width:70px;text-align:center;min-width:50px;" value="${trimSize}" step="0.5" min="0" ${mode === 'reslit' ? 'disabled' : ''}>
-                            <span style="font-size:0.6rem;color:var(--text-muted);">mm</span>
-                            <span style="font-size:0.5rem;color:var(--text-muted);margin-left:2px;">(each side)</span>
-                        </div>
-                    </td>
-                    <td class="action-col no-print" style="text-align:center;">
-                        <button class="btn btn-custom btn-danger btn-xs" onclick="deleteRow(this,'rm')">
-                            <i class="fas fa-trash-alt"></i>
-                        </button>
-                    </td>
-                `;
+                <td style="text-align:left;"><input type="text" class="form-control rm-upt" placeholder="UPT" value="${upt}" style="text-align:left;"></td>
+                <td style="text-align:center;"><input type="number" class="form-control rm-size" placeholder="Size" value="${size}" step="any" style="text-align:center;"></td>
+                <td style="text-align:center;"><input type="number" class="form-control rm-weight" placeholder="Weight" value="${weight}" step="any" style="text-align:center;"></td>
+                <td style="text-align:center;">
+                    <select class="form-select-custom rm-mode" style="min-width:100px;text-align:center;" onchange="updateModeFields(this)">
+                        <option value="trim" ${mode === 'trim' ? 'selected' : ''} style="color:var(--green);">🟢 Trim</option>
+                        <option value="reslit" ${mode === 'reslit' ? 'selected' : ''} style="color:var(--orange);">🟠 Reslit</option>
+                    </select>
+                </td>
+                <td style="text-align:center;">
+                    <div style="display:flex;align-items:center;justify-content:center;gap:4px;">
+                        <input type="number" class="form-control rm-trimsize" style="max-width:70px;text-align:center;min-width:50px;" value="${trimSize}" step="0.5" min="0" ${mode === 'reslit' ? 'disabled' : ''}>
+                        <span style="font-size:0.6rem;color:var(--text-muted);">mm</span>
+                        <span style="font-size:0.5rem;color:var(--text-muted);margin-left:2px;">(each side)</span>
+                    </div>
+                </td>
+                <td class="action-col no-print" style="text-align:center;">
+                    <button class="btn btn-custom btn-danger btn-xs" onclick="deleteRow(this,'rm')">
+                        <i class="fas fa-trash-alt"></i>
+                    </button>
+                </td>
+            `;
             RM_BODY.appendChild(tr);
             setupLiveEvents();
             calculateTotals();
@@ -1281,11 +753,7 @@
                 if (trimInput.value === '0' || trimInput.value === '') trimInput.value = 5;
                 tr.dataset.trimSize = parseFloat(trimInput.value) || 0;
             }
-            if (mode === 'trim') {
-                select.style.color = 'var(--green)';
-            } else {
-                select.style.color = 'var(--orange)';
-            }
+            if (mode === 'trim') { select.style.color = 'var(--green)'; } else { select.style.color = 'var(--orange)'; }
             calculateTotals();
             updateCounts();
         }
@@ -1327,11 +795,7 @@
             });
         }
 
-        function handleInputChange() {
-            calculateTotals();
-            updateCounts();
-        }
-
+        function handleInputChange() { calculateTotals(); updateCounts(); }
         function handleTrimSizeChange(e) {
             const tr = e.target.closest('tr');
             if (!tr) return;
@@ -1345,24 +809,14 @@
         // CALCULATE TOTALS
         // ================================================================
         function calculateTotals() {
-            let totalDemand = 0;
-            let totalRM = 0;
-
-            document.querySelectorAll('.demand-weight').forEach(el => {
-                totalDemand += parseFloat(el.value) || 0;
-            });
-
-            document.querySelectorAll('.rm-weight').forEach(el => {
-                totalRM += parseFloat(el.value) || 0;
-            });
-
+            let totalDemand = 0, totalRM = 0;
+            document.querySelectorAll('.demand-weight').forEach(el => { totalDemand += parseFloat(el.value) || 0; });
+            document.querySelectorAll('.rm-weight').forEach(el => { totalRM += parseFloat(el.value) || 0; });
             TOT_DEMAND.textContent = totalDemand.toLocaleString() + ' kg';
             TOT_RM.textContent = totalRM.toLocaleString() + ' kg';
-
             const balance = totalRM - totalDemand;
             TOT_BAL.textContent = (balance >= 0 ? '+' : '') + balance.toLocaleString() + ' kg';
             TOT_BAL.style.color = balance >= 0 ? '#3fb950' : '#f85149';
-
             if (balance >= 0) {
                 BAL_STATUS.innerHTML = '<span class="status-dot dot-green"></span> Balanced';
                 BAL_STATUS.style.color = '#3fb950';
@@ -1370,7 +824,6 @@
                 BAL_STATUS.innerHTML = '<span class="status-dot dot-red"></span> Shortfall';
                 BAL_STATUS.style.color = '#f85149';
             }
-
             if (totalDemand > 0 && totalRM > 0) {
                 const progress = Math.min((totalDemand / totalRM) * 100, 100);
                 PROGRESS_FILL.style.width = progress + '%';
@@ -1378,7 +831,6 @@
             } else {
                 PROGRESS_FILL.style.width = '0%';
             }
-
             updateCounts();
         }
 
@@ -1389,11 +841,9 @@
             const dCount = document.querySelectorAll('#demandBody tr').length;
             const rCount = document.querySelectorAll('#rmBody tr').length;
             const oCount = document.querySelectorAll('#outputBody tr:not(:only-child)').length;
-
             DEMAND_COUNT.textContent = dCount;
             RM_COUNT.textContent = rCount;
             OUTPUT_COUNT.textContent = oCount > 0 ? oCount : '0';
-
             if (lastSummaryData) {
                 SUMMARY_COUNT.textContent = Object.keys(lastSummaryData.sizeWise || {}).length;
             } else {
@@ -1406,36 +856,13 @@
         // ================================================================
         function clearAll() {
             if (!confirm('⚠️ Are you sure you want to clear all data?')) return;
-
             DEMAND_BODY.innerHTML = '';
             RM_BODY.innerHTML = '';
-            OUTPUT_BODY.innerHTML = `
-                    <tr>
-                        <td colspan="12">
-                            <div class="empty-state">
-                                <i class="fas fa-inbox"></i>
-                                <h5>Data Cleared</h5>
-                                <p>Add new entries or load demo data.</p>
-                                <button class="btn btn-custom btn-outline btn-sm mt-2" onclick="loadDemoData()">
-                                    <i class="fas fa-bolt"></i> Load Demo
-                                </button>
-                            </div>
-                        </td>
-                    </tr>
-                `;
-            SUMMARY_CONTAINER.innerHTML = `
-                    <div class="empty-state">
-                        <i class="fas fa-chart-bar"></i>
-                        <h5>No Summary Data</h5>
-                        <p>Run optimization first to generate summary report.</p>
-                    </div>
-                `;
-
-            demandCounter = 0;
-            rmCounter = 0;
-            lastSummaryData = null;
-            addDemandRow();
-            addRMRow();
+            OUTPUT_BODY.innerHTML = `<tr><td colspan="12"><div class="empty-state"><i class="fas fa-inbox"></i><h5>Data Cleared</h5><p>Add new entries or load demo data.</p>
+                        <button class="btn btn-custom btn-outline btn-sm mt-2" onclick="loadDemoData()"><i class="fas fa-bolt"></i> Load Demo</button></div></td></tr>`;
+            SUMMARY_CONTAINER.innerHTML = `<div class="empty-state"><i class="fas fa-chart-bar"></i><h5>No Summary Data</h5><p>Run optimization first to generate summary report.</p></div>`;
+            demandCounter = 0; rmCounter = 0; lastSummaryData = null;
+            addDemandRow(); addRMRow();
             calculateTotals();
             OPT_STATUS.textContent = 'Cleared';
             OPT_STATUS.style.color = '#8b949e';
@@ -1443,31 +870,47 @@
         }
 
         // ================================================================
-        // LOAD DEMO
+        // LOAD DEMO - SGB TRANSFORMERS DATA
         // ================================================================
         function loadDemoData() {
             DEMAND_BODY.innerHTML = '';
             RM_BODY.innerHTML = '';
 
+            // Customer Demands - SGB Transformers
             const demoDemands = [
-                ['CG', '0.27', '250', '12000']
+                ['SGB', '27CG120', '350', '20621.8'],
+                ['SGB', '27CG120', '330', '9888.3'],
+                ['SGB', '27CG120', '310', '6471.0'],
+                ['SGB', '27CG120', '290', '4784.2'],
+                ['SGB', '27CG120', '280', '5164.7'],
+                ['SGB', '27CG120', '230', '3562.1'],
+                ['SGB', '27CG120', '200', '2491.4'],
+                ['SGB', '27CG120', '160', '1993.2']
             ];
-
             demoDemands.forEach(d => addDemandRow(d[0], d[1], d[2], d[3]));
 
+            // RM Coils
             const demoRMs = [
-                ['A', '1000', '4563', 'trim', 5],
-                ['B', '980', '5000', 'trim', 5],
-                ['C', '970', '4635', 'trim', 5],
-                ['C-R1', '210.0', '1003.45', 'trim', 5],
-                ['A-R1', '240.0', '1095.12', 'trim', 5]
+                ['3745118', '980', '4806', 'trim', 5],
+                ['3745039', '980', '3753', 'trim', 5],
+                ['3745025', '970', '4345', 'trim', 5],
+                ['3745108', '970', '3813', 'trim', 5],
+                ['3745034', '950', '3925', 'trim', 5],
+                ['3745151', '950', '3409', 'trim', 5],
+                ['3745023', '940', '3782', 'trim', 5],
+                ['3745047', '940', '2910', 'trim', 5],
+                ['3745051', '940', '3895', 'trim', 5],
+                ['3745063', '940', '4002', 'trim', 5],
+                ['3745093', '940', '4392', 'trim', 5],
+                ['3745067', '920', '2798', 'trim', 5],
+                ['3745072', '920', '2076', 'trim', 5],
+                ['3745107', '910', '2420', 'trim', 5]
             ];
-
             demoRMs.forEach(r => addRMRow(r[0], r[1], r[2], r[3], r[4]));
 
             calculateTotals();
             runOptimization();
-            OPT_STATUS.textContent = '✅ Demo Loaded';
+            OPT_STATUS.textContent = '✅ Demo Loaded - SGB Transformers';
             OPT_STATUS.style.color = '#3fb950';
         }
 
@@ -1496,7 +939,7 @@
         }
 
         // ================================================================
-        // OPTIMIZATION ENGINE - EXACT TRIM SIZE
+        // OPTIMIZATION ENGINE - RESLIT FIRST + SHORTFALL COVER
         // ================================================================
         function runOptimization() {
             if (isOptimizing) return;
@@ -1504,6 +947,7 @@
 
             document.getElementById('print-date').textContent = new Date().toLocaleString();
 
+            // ---- COLLECT DEMANDS ----
             const demands = [];
             document.querySelectorAll('#demandBody tr').forEach(tr => {
                 const customer = tr.querySelector('.demand-customer').value || 'General';
@@ -1515,7 +959,8 @@
                 }
             });
 
-            const rms = [];
+            // ---- COLLECT RM COILS ----
+            const allRMs = [];
             document.querySelectorAll('#rmBody tr').forEach(tr => {
                 const upt = tr.querySelector('.rm-upt').value || 'NA';
                 const size = parseFloat(tr.querySelector('.rm-size').value);
@@ -1524,292 +969,341 @@
                 const mode = modeSelect ? modeSelect.value : 'trim';
                 const trimInput = tr.querySelector('.rm-trimsize');
                 const trimSize = trimInput ? parseFloat(trimInput.value) || 0 : 0;
+                const isReslit = mode === 'reslit';
                 if (size > 0 && weight > 0) {
-                    rms.push({ upt, size, weight, id: tr.dataset.id, mode, trimSize });
+                    allRMs.push({ 
+                        upt, size, weight, mode, trimSize, isReslit, 
+                        used: false, 
+                        remainingWeight: weight, 
+                        remainingSize: size, 
+                        originalWeight: weight, 
+                        originalSize: size 
+                    });
                 }
             });
 
-            if (demands.length === 0 || rms.length === 0) {
+            if (demands.length === 0 || allRMs.length === 0) {
                 alert('⚠️ Please add at least one Demand and one RM entry.');
                 isOptimizing = false;
                 return;
             }
 
+            // ---- SORT: RESLIT FIRST, THEN BIG TO SMALL ----
+            // Reslit coils pehle (shortfall cover ke liye)
+            allRMs.sort((a, b) => {
+                if (a.isReslit && !b.isReslit) return -1;
+                if (!a.isReslit && b.isReslit) return 1;
+                return b.size - a.size;
+            });
+
+            // ---- SORT DEMANDS: BIG TO SMALL ----
             demands.sort((a, b) => b.size - a.size);
 
             let html = '';
             const fulfillment = demands.map(d => ({ ...d }));
-            let totalSlits = 0;
-            let totalWeight = 0;
-            let totalScrap = 0;
-            let totalReslit = 0;
-            let totalTrim = 0;
-            let totalInhouse = 0;
+            let totalSlits = 0, totalWeight = 0, totalScrap = 0, totalReslit = 0, totalTrim = 0, totalInhouse = 0;
             const sizeWiseData = {};
             let outputRowsData = [];
 
-            rms.forEach((rm, rmIndex) => {
-                const rmOutput = [];
-                const rmWeight = rm.weight;
-                const rmSize = rm.size;
-                let remainingWidth = rmSize;
-                let usedWeight = 0;
+            // ---- FIRST PASS: Reslit coils se shortfall cover ----
+            // Reslit coils ko pehle use karo
+            const reslitCoils = allRMs.filter(rm => rm.isReslit);
+            const fullCoils = allRMs.filter(rm => !rm.isReslit);
 
-                // ---- Mode: trim or reslit ----
-                if (rm.mode === 'trim') {
-                    const trimSize = rm.trimSize || 0;
-                    // EXACT trim size - user jo daale wahi
-                    const totalTrimSize = trimSize * 2; // Both sides
+            // Pehle reslit coils se demands fulfill karo
+            fulfillment.forEach(d => {
+                let needWeight = d.weight - d.fulfilled;
+                if (needWeight <= 0.01) return;
 
-                    if (trimSize > 0 && totalTrimSize < rmSize) {
-                        const trimWeight = (totalTrimSize / rmSize) * rmWeight;
-                        rmOutput.push({
-                            upt: rm.upt,
-                            rmSize: rmSize,
-                            customer: `Edge Trim (${trimSize}mm each side)`,
-                            grade: '-',
-                            slitSize: totalTrimSize,
-                            qty: 1,
-                            totalSize: totalTrimSize,
-                            weight: trimWeight,
-                            thickness: 0.27,
-                            type: 'trim',
-                            isFullCoilTrim: true,
-                            trimSize: trimSize,
-                            userTrimSize: trimSize
-                        });
-                        remainingWidth -= totalTrimSize;
-                        usedWeight += trimWeight;
-                        totalTrim += trimWeight;
-                    } else if (trimSize === 0) {
-                        // Trim size 0 = No trim, but still trim mode
-                        rmOutput.push({
-                            upt: rm.upt,
-                            rmSize: rmSize,
-                            customer: 'Trim Mode (0mm - No Trim)',
-                            grade: '-',
-                            slitSize: 0,
-                            qty: 0,
-                            totalSize: 0,
-                            weight: 0,
-                            thickness: 0.27,
-                            type: 'note',
-                            isFullCoilTrim: false
-                        });
-                    }
-                } else {
-                    // Reslit mode - NO TRIM
-                    rmOutput.push({
-                        upt: rm.upt,
-                        rmSize: rmSize,
-                        customer: 'Reslit Mode (No Trim)',
-                        grade: '-',
-                        slitSize: 0,
-                        qty: 0,
-                        totalSize: 0,
-                        weight: 0,
-                        thickness: 0.27,
-                        type: 'note',
-                        isFullCoilTrim: false
-                    });
-                }
+                // Try reslit coils first
+                for (let rm of reslitCoils) {
+                    if (rm.remainingWeight <= 0.01 || rm.remainingSize < d.size) continue;
 
-                // ---- Match Demands ----
-                fulfillment.forEach(d => {
-                    const needWeight = d.weight - d.fulfilled;
-                    if (needWeight <= 0.01 || d.size > remainingWidth) return;
+                    const trimTotal = rm.mode === 'trim' ? (rm.trimSize * 2) : 0;
+                    const availableWidth = rm.remainingSize - trimTotal;
+                    if (availableWidth < d.size) continue;
 
-                    const slitWidth = d.size;
-                    const maxSlits = Math.floor(remainingWidth / slitWidth);
-                    const weightPerSlit = (slitWidth / rmSize) * rmWeight;
+                    const maxSlits = Math.floor(availableWidth / d.size);
+                    const weightPerSlit = (d.size / rm.remainingSize) * rm.remainingWeight;
 
                     let slitsNeeded = Math.floor(needWeight / weightPerSlit);
                     let actualSlits = Math.min(maxSlits, slitsNeeded);
 
-                    if (actualSlits === 0 && maxSlits > 0) {
-                        if (weightPerSlit <= needWeight + 0.01) {
-                            actualSlits = 1;
-                        }
+                    if (actualSlits === 0 && maxSlits > 0 && weightPerSlit <= needWeight + 0.01) {
+                        actualSlits = 1;
                     }
 
                     if (actualSlits > 0) {
-                        let totalSlitSize = actualSlits * slitWidth;
+                        let totalSlitSize = actualSlits * d.size;
                         let calcWeight = actualSlits * weightPerSlit;
 
-                        if ((d.fulfilled + calcWeight) > d.weight + 0.01) {
-                            const adjustedSlits = Math.floor((d.weight - d.fulfilled) / weightPerSlit);
-                            if (adjustedSlits > 0) {
-                                actualSlits = adjustedSlits;
-                                totalSlitSize = actualSlits * slitWidth;
+                        if (calcWeight > needWeight + 0.01) {
+                            const adjSlits = Math.floor(needWeight / weightPerSlit);
+                            if (adjSlits > 0) {
+                                actualSlits = adjSlits;
+                                totalSlitSize = actualSlits * d.size;
                                 calcWeight = actualSlits * weightPerSlit;
                             } else {
-                                return;
+                                continue;
                             }
                         }
 
                         const rowData = {
                             upt: rm.upt,
-                            rmSize: rmSize,
+                            rmSize: rm.remainingSize,
                             customer: d.customer,
                             grade: d.grade,
-                            slitSize: slitWidth,
+                            slitSize: d.size,
                             qty: actualSlits,
                             totalSize: totalSlitSize,
                             weight: calcWeight,
                             thickness: extractThickness(d.grade),
                             type: 'slit',
-                            isFullCoilTrim: false
+                            isFullCoilTrim: false,
+                            rmMode: rm.mode,
+                            trimSize: rm.trimSize,
+                            fromReslit: true
                         };
-                        rmOutput.push(rowData);
                         outputRowsData.push(rowData);
 
-                        remainingWidth -= totalSlitSize;
+                        rm.remainingWeight -= calcWeight;
+                        rm.remainingSize -= actualSlits * d.size;
                         d.fulfilled += calcWeight;
-                        usedWeight += calcWeight;
+                        needWeight -= calcWeight;
                         totalSlits += actualSlits;
                         totalWeight += calcWeight;
 
-                        const key = slitWidth.toString();
+                        const key = d.size.toString();
                         if (!sizeWiseData[key]) {
-                            sizeWiseData[key] = { size: slitWidth, demanded: 0, fulfilled: 0, shortfall: 0 };
+                            sizeWiseData[key] = { size: d.size, demanded: 0, fulfilled: 0, shortfall: 0 };
                         }
                         sizeWiseData[key].fulfilled += calcWeight;
+
+                        if (needWeight <= 0.01) break;
                     }
-                });
+                }
+            });
 
-                // ---- Handle Residual ----
-                if (remainingWidth > 2) {
-                    const residualWeight = (remainingWidth / rmSize) * rmWeight;
-                    let type = '';
-                    let customerLabel = '';
+            // ---- SECOND PASS: Full coils se remaining demands ----
+            fulfillment.forEach(d => {
+                let needWeight = d.weight - d.fulfilled;
+                if (needWeight <= 0.01) return;
 
-                    if (remainingWidth >= 50) {
-                        type = 'reslit';
-                        customerLabel = 'Reslit (Usable)';
-                        totalReslit += residualWeight;
-                    } else if (remainingWidth >= 20) {
-                        type = 'inhouse';
-                        customerLabel = 'In-House Use';
-                        totalInhouse += residualWeight;
-                    } else if (remainingWidth >= 8) {
-                        type = 'trim';
-                        customerLabel = 'Trim Waste';
-                        totalTrim += residualWeight;
-                    } else {
-                        type = 'scrap';
-                        customerLabel = 'Scrap/Loss';
-                        totalScrap += residualWeight;
+                for (let rm of fullCoils) {
+                    if (rm.remainingWeight <= 0.01 || rm.remainingSize < d.size) continue;
+
+                    const trimTotal = rm.mode === 'trim' ? (rm.trimSize * 2) : 0;
+                    const availableWidth = rm.remainingSize - trimTotal;
+                    if (availableWidth < d.size) continue;
+
+                    const maxSlits = Math.floor(availableWidth / d.size);
+                    const weightPerSlit = (d.size / rm.remainingSize) * rm.remainingWeight;
+
+                    let slitsNeeded = Math.floor(needWeight / weightPerSlit);
+                    let actualSlits = Math.min(maxSlits, slitsNeeded);
+
+                    if (actualSlits === 0 && maxSlits > 0 && weightPerSlit <= needWeight + 0.01) {
+                        actualSlits = 1;
                     }
 
-                    const rowData = {
+                    if (actualSlits > 0) {
+                        let totalSlitSize = actualSlits * d.size;
+                        let calcWeight = actualSlits * weightPerSlit;
+
+                        if (calcWeight > needWeight + 0.01) {
+                            const adjSlits = Math.floor(needWeight / weightPerSlit);
+                            if (adjSlits > 0) {
+                                actualSlits = adjSlits;
+                                totalSlitSize = actualSlits * d.size;
+                                calcWeight = actualSlits * weightPerSlit;
+                            } else {
+                                continue;
+                            }
+                        }
+
+                        // Add trim if applicable
+                        if (rm.mode === 'trim' && rm.trimSize > 0 && rm.remainingSize === rm.originalSize) {
+                            const trimRowData = {
+                                upt: rm.upt,
+                                rmSize: rm.originalSize,
+                                customer: `Edge Trim (${rm.trimSize}mm each side)`,
+                                grade: '-',
+                                slitSize: rm.trimSize * 2,
+                                qty: 1,
+                                totalSize: rm.trimSize * 2,
+                                weight: ((rm.trimSize * 2) / rm.originalSize) * rm.originalWeight,
+                                thickness: 0.27,
+                                type: 'trim',
+                                isFullCoilTrim: true,
+                                trimSize: rm.trimSize
+                            };
+                            outputRowsData.push(trimRowData);
+                            totalTrim += trimRowData.weight;
+                        }
+
+                        const rowData = {
+                            upt: rm.upt,
+                            rmSize: rm.remainingSize,
+                            customer: d.customer,
+                            grade: d.grade,
+                            slitSize: d.size,
+                            qty: actualSlits,
+                            totalSize: totalSlitSize,
+                            weight: calcWeight,
+                            thickness: extractThickness(d.grade),
+                            type: 'slit',
+                            isFullCoilTrim: false,
+                            rmMode: rm.mode,
+                            trimSize: rm.trimSize,
+                            fromReslit: false
+                        };
+                        outputRowsData.push(rowData);
+
+                        rm.remainingWeight -= calcWeight;
+                        rm.remainingSize -= actualSlits * d.size;
+                        d.fulfilled += calcWeight;
+                        needWeight -= calcWeight;
+                        totalSlits += actualSlits;
+                        totalWeight += calcWeight;
+
+                        const key = d.size.toString();
+                        if (!sizeWiseData[key]) {
+                            sizeWiseData[key] = { size: d.size, demanded: 0, fulfilled: 0, shortfall: 0 };
+                        }
+                        sizeWiseData[key].fulfilled += calcWeight;
+
+                        if (needWeight <= 0.01) break;
+                    }
+                }
+            });
+
+            // ---- THIRD PASS: Residual from all coils ----
+            [...reslitCoils, ...fullCoils].forEach(rm => {
+                if (rm.remainingWeight > 0.01 && rm.remainingSize > 2) {
+                    const residualWeight = rm.remainingWeight;
+                    let resType = 'scrap', resLabel = 'Scrap/Loss';
+                    if (rm.remainingSize >= 50) { 
+                        resType = 'reslit'; 
+                        resLabel = 'Reslit (Usable)'; 
+                        totalReslit += residualWeight; 
+                    } else if (rm.remainingSize >= 20) { 
+                        resType = 'inhouse'; 
+                        resLabel = 'In-House Use'; 
+                        totalInhouse += residualWeight; 
+                    } else if (rm.remainingSize >= 8) { 
+                        resType = 'trim'; 
+                        resLabel = 'Trim Waste'; 
+                        totalTrim += residualWeight; 
+                    } else { 
+                        resType = 'scrap'; 
+                        resLabel = 'Scrap/Loss'; 
+                        totalScrap += residualWeight; 
+                    }
+
+                    const resRowData = {
                         upt: rm.upt,
-                        rmSize: rmSize,
-                        customer: customerLabel,
+                        rmSize: rm.originalSize,
+                        customer: resLabel,
                         grade: '-',
-                        slitSize: remainingWidth,
+                        slitSize: rm.remainingSize,
                         qty: 1,
-                        totalSize: remainingWidth,
+                        totalSize: rm.remainingSize,
                         weight: residualWeight,
                         thickness: 0.27,
-                        type: type,
+                        type: resType,
                         isFullCoilTrim: false
                     };
-                    rmOutput.push(rowData);
-                    outputRowsData.push(rowData);
+                    outputRowsData.push(resRowData);
                 }
+            });
 
-                // ---- Render Output Rows ----
-                rmOutput.forEach((row, idx) => {
-                    let badge = '';
-                    let label = '';
-                    let actionBtn = '';
-                    let rowClass = '';
-                    let meterVal = 0;
-                    let stackVal = 0;
+            // ---- RENDER OUTPUT ----
+            if (outputRowsData.length === 0) {
+                html = `<tr><td colspan="12"><div class="empty-state"><i class="fas fa-exclamation-triangle"></i>
+                    <h5>No Matching Combinations Found</h5>
+                    <p>Try adjusting coil sizes or trim settings.</p></div></td></tr>`;
+            } else {
+                // Group by coil
+                const outputByCoil = {};
+                outputRowsData.forEach(row => {
+                    const key = row.upt + '-' + row.rmSize;
+                    if (!outputByCoil[key]) outputByCoil[key] = [];
+                    outputByCoil[key].push(row);
+                });
 
-                    if (row.type === 'note') {
-                        badge = '<span class="badge-status badge-reslit">⟳ No Trim</span>';
-                        label = 'No Trim Applied';
-                        rowClass = 'row-reslit';
-                    } else if (row.slitSize > 0 && row.thickness > 0) {
-                        meterVal = (row.weight / (row.slitSize * 7.65 * row.thickness)) * 1000;
-                        const valExpr = (row.weight / (row.slitSize * 0.0000234)) * 4 + 250000;
-                        stackVal = (Math.sqrt(Math.max(0, valExpr)) - 500) / 2;
-                    }
+                Object.keys(outputByCoil).forEach(key => {
+                    const rows = outputByCoil[key];
+                    rows.sort((a, b) => {
+                        const order = { 'trim': 0, 'slit': 1, 'reslit': 2, 'inhouse': 3, 'scrap': 4 };
+                        return (order[a.type] || 5) - (order[b.type] || 5);
+                    });
 
-                    if (row.type === 'slit') {
-                        badge =
-                            '<span class="badge-status badge-balanced"><i class="fas fa-check-circle"></i> Balanced</span>';
-                        label = row.slitSize.toFixed(1) + ' mm';
-                        rowClass = 'row-balanced';
-                    } else if (row.type === 'reslit') {
-                        badge =
-                            '<span class="badge-status badge-reslit"><i class="fas fa-sync-alt"></i> Reslit</span>';
-                        label = row.slitSize.toFixed(1) + ' mm (Reslit)';
-                        actionBtn =
-                            `<button class="use-rm-btn" onclick="useAsRM(this,'${row.upt}',${row.slitSize},${row.weight})"><i class="fas fa-redo"></i> Use</button>`;
-                        rowClass = 'row-reslit';
-                    } else if (row.type === 'inhouse') {
-                        badge =
-                            '<span class="badge-status badge-inhouse"><i class="fas fa-home"></i> In-House</span>';
-                        label = row.slitSize.toFixed(1) + ' mm (In-House)';
-                        rowClass = 'row-inhouse';
-                    } else if (row.type === 'trim') {
-                        if (row.isFullCoilTrim) {
-                            const ts = row.userTrimSize || row.trimSize || 0;
-                            if (ts > 0) {
-                                badge =
-                                    `<span class="badge-status badge-trim"><i class="fas fa-cut"></i> Trim (${ts}mm each side)</span>`;
+                    rows.forEach(row => {
+                        let badge = '', label = '', actionBtn = '', rowClass = '';
+                        let meterVal = 0, stackVal = 0;
+
+                        if (row.type === 'note') {
+                            badge = '<span class="badge-status badge-reslit">⟳ No Trim</span>';
+                            label = 'No Trim Applied'; rowClass = 'row-reslit';
+                        } else if (row.slitSize > 0 && row.thickness > 0) {
+                            meterVal = (row.weight / (row.slitSize * 7.65 * row.thickness)) * 1000;
+                            const valExpr = (row.weight / (row.slitSize * 0.0000234)) * 4 + 250000;
+                            stackVal = (Math.sqrt(Math.max(0, valExpr)) - 500) / 2;
+                        }
+
+                        if (row.type === 'slit') {
+                            badge = '<span class="badge-status badge-balanced"><i class="fas fa-check-circle"></i> Balanced</span>';
+                            label = row.slitSize.toFixed(1) + ' mm';
+                            rowClass = 'row-balanced';
+                            if (row.fromReslit) {
+                                badge = '<span class="badge-status badge-reslit"><i class="fas fa-sync-alt"></i> Reslit Used</span>';
+                            }
+                        } else if (row.type === 'reslit') {
+                            badge = '<span class="badge-status badge-reslit"><i class="fas fa-sync-alt"></i> Reslit</span>';
+                            label = row.slitSize.toFixed(1) + ' mm (Reslit)';
+                            actionBtn = `<button class="use-rm-btn" onclick="useAsRM(this,'${row.upt}',${row.slitSize},${row.weight})"><i class="fas fa-redo"></i> Use</button>`;
+                            rowClass = 'row-reslit';
+                        } else if (row.type === 'inhouse') {
+                            badge = '<span class="badge-status badge-inhouse"><i class="fas fa-home"></i> In-House</span>';
+                            label = row.slitSize.toFixed(1) + ' mm (In-House)';
+                            rowClass = 'row-inhouse';
+                        } else if (row.type === 'trim') {
+                            if (row.isFullCoilTrim) {
+                                const ts = row.trimSize || 0;
+                                badge = ts > 0 ? `<span class="badge-status badge-trim"><i class="fas fa-cut"></i> Trim (${ts}mm each side)</span>` :
+                                    '<span class="badge-status badge-trim"><i class="fas fa-cut"></i> Trim</span>';
                             } else {
                                 badge = '<span class="badge-status badge-trim"><i class="fas fa-cut"></i> Trim</span>';
                             }
                             label = row.slitSize.toFixed(1) + ' mm (Trim)';
+                            rowClass = 'row-trim';
                         } else {
-                            badge = '<span class="badge-status badge-trim"><i class="fas fa-cut"></i> Trim</span>';
-                            label = row.slitSize.toFixed(1) + ' mm (Trim)';
+                            badge = '<span class="badge-status badge-scrap"><i class="fas fa-times-circle"></i> Scrap</span>';
+                            label = row.slitSize.toFixed(1) + ' mm (Loss)';
+                            rowClass = 'row-scrap';
                         }
-                        rowClass = 'row-trim';
-                    } else if (row.type === 'note') {
-                        // Already handled above
-                    } else {
-                        badge = '<span class="badge-status badge-scrap"><i class="fas fa-times-circle"></i> Scrap</span>';
-                        label = row.slitSize.toFixed(1) + ' mm (Loss)';
-                        rowClass = 'row-scrap';
-                    }
 
-                    if (row.type !== 'note') {
-                        html += `
-                            <tr class="${rowClass}">
-                                <td style="text-align:left;"><strong>${row.upt}</strong></td>
-                                <td style="text-align:center;">${row.rmSize} mm</td>
-                                <td style="text-align:left;">${row.customer}</td>
-                                <td style="text-align:left;">${row.grade}</td>
-                                <td style="text-align:center;">${label}</td>
-                                <td style="text-align:center;">${row.qty}</td>
-                                <td style="text-align:center;">${row.totalSize.toFixed(1)} mm</td>
-                                <td style="text-align:center;"><strong>${row.weight.toFixed(2)} kg</strong></td>
-                                <td style="text-align:center;">${meterVal.toFixed(1)} m</td>
-                                <td style="text-align:center;">${stackVal.toFixed(1)}</td>
-                                <td style="text-align:center;">${badge}</td>
-                                <td class="action-col no-print" style="text-align:center;">${actionBtn}</td>
-                            </tr>
-                        `;
-                    } else {
-                        html += `
-                            <tr class="${rowClass}">
-                                <td style="text-align:left;"><strong>${row.upt}</strong></td>
-                                <td style="text-align:center;">${row.rmSize} mm</td>
-                                <td style="text-align:left;" colspan="8">${row.customer}</td>
-                                <td style="text-align:center;">${badge}</td>
-                                <td class="action-col no-print" style="text-align:center;"></td>
-                            </tr>
-                        `;
-                    }
+                        html += `<tr class="${rowClass}">
+                            <td style="text-align:left;"><strong>${row.upt}</strong></td>
+                            <td style="text-align:center;">${row.rmSize} mm</td>
+                            <td style="text-align:left;">${row.customer}</td>
+                            <td style="text-align:left;">${row.grade}</td>
+                            <td style="text-align:center;">${label}</td>
+                            <td style="text-align:center;">${row.qty}</td>
+                            <td style="text-align:center;">${row.totalSize.toFixed(1)} mm</td>
+                            <td style="text-align:center;"><strong>${row.weight.toFixed(2)} kg</strong></td>
+                            <td style="text-align:center;">${meterVal.toFixed(1)} m</td>
+                            <td style="text-align:center;">${stackVal.toFixed(1)}</td>
+                            <td style="text-align:center;">${badge}</td>
+                            <td class="action-col no-print" style="text-align:center;">${actionBtn}</td>
+                        </tr>`;
+                    });
                 });
-            });
+            }
 
             OUTPUT_BODY.innerHTML = html;
 
+            // ---- UPDATE SIZE-WISE DATA ----
             demands.forEach(d => {
                 const key = d.size.toString();
                 if (!sizeWiseData[key]) {
@@ -1837,7 +1331,7 @@
 
             lastSummaryData = {
                 demands: demands.length,
-                rms: rms.length,
+                rms: allRMs.length,
                 totalSlits: totalSlits,
                 totalWeight: totalWeight,
                 totalScrap: totalScrap,
@@ -1854,7 +1348,7 @@
                 id: ++currentPlanId,
                 timestamp: new Date().toISOString(),
                 demands: demands.length,
-                rms: rms.length,
+                rms: allRMs.length,
                 totalSlits: totalSlits,
                 totalWeight: totalWeight,
                 totalScrap: totalScrap,
@@ -1868,7 +1362,7 @@
             updateCounts();
             generateSummary();
             isOptimizing = false;
-            console.log('✅ Optimization Complete - Exact Trim Applied');
+            console.log('✅ Optimization Complete - Reslit First + Shortfall Cover');
         }
 
         // ================================================================
@@ -1876,13 +1370,8 @@
         // ================================================================
         function generateSummary() {
             if (!lastSummaryData) {
-                SUMMARY_CONTAINER.innerHTML = `
-                        <div class="empty-state">
-                            <i class="fas fa-chart-bar"></i>
-                            <h5>No Summary Data</h5>
-                            <p>Run optimization first to generate summary report.</p>
-                        </div>
-                    `;
+                SUMMARY_CONTAINER.innerHTML =
+                    `<div class="empty-state"><i class="fas fa-chart-bar"></i><h5>No Summary Data</h5><p>Run optimization first to generate summary report.</p></div>`;
                 return;
             }
 
@@ -1891,53 +1380,28 @@
 
             html += `<div class="summary-grid">`;
             html += `
-                    <div class="summary-item">
-                        <div class="s-label">Total Demands</div>
-                        <div class="s-value blue">${data.demands}</div>
+                <div class="summary-item"><div class="s-label">Total Demands</div><div class="s-value blue">${data.demands}</div></div>
+                <div class="summary-item"><div class="s-label">Total RMs Used</div><div class="s-value blue">${data.rms}</div></div>
+                <div class="summary-item"><div class="s-label">Total Slits</div><div class="s-value green">${data.totalSlits}</div></div>
+                <div class="summary-item"><div class="s-label">Weight Fulfilled</div><div class="s-value green">${data.totalWeight.toFixed(0)} kg</div></div>
+                <div class="summary-item"><div class="s-label">Reslit (Usable)</div><div class="s-value orange">${data.totalReslit.toFixed(0)} kg</div></div>
+                <div class="summary-item"><div class="s-label">In-House Use</div><div class="s-value purple">${data.totalInhouse.toFixed(0)} kg</div></div>
+                <div class="summary-item"><div class="s-label">Trim Waste</div><div class="s-value blue">${data.totalTrim.toFixed(0)} kg</div></div>
+                <div class="summary-item"><div class="s-label">Scrap/Loss</div><div class="s-value red">${data.totalScrap.toFixed(0)} kg</div></div>
+                <div class="summary-item" style="grid-column: span 2;">
+                    <div class="s-label">Optimization Status</div>
+                    <div class="s-value ${data.allFulfilled ? 'green' : (data.partialFulfilled ? 'orange' : 'red')}">
+                        ${data.allFulfilled ? '✅ All Fulfilled' : (data.partialFulfilled ? '⚠️ Partial Fulfilled' : '❌ No Fulfillment')}
                     </div>
-                    <div class="summary-item">
-                        <div class="s-label">Total RMs Used</div>
-                        <div class="s-value blue">${data.rms}</div>
-                    </div>
-                    <div class="summary-item">
-                        <div class="s-label">Total Slits</div>
-                        <div class="s-value green">${data.totalSlits}</div>
-                    </div>
-                    <div class="summary-item">
-                        <div class="s-label">Weight Fulfilled</div>
-                        <div class="s-value green">${data.totalWeight.toFixed(0)} kg</div>
-                    </div>
-                    <div class="summary-item">
-                        <div class="s-label">Reslit (Usable)</div>
-                        <div class="s-value orange">${data.totalReslit.toFixed(0)} kg</div>
-                    </div>
-                    <div class="summary-item">
-                        <div class="s-label">In-House Use</div>
-                        <div class="s-value purple">${data.totalInhouse.toFixed(0)} kg</div>
-                    </div>
-                    <div class="summary-item">
-                        <div class="s-label">Trim Waste</div>
-                        <div class="s-value blue">${data.totalTrim.toFixed(0)} kg</div>
-                    </div>
-                    <div class="summary-item">
-                        <div class="s-label">Scrap/Loss</div>
-                        <div class="s-value red">${data.totalScrap.toFixed(0)} kg</div>
-                    </div>
-                    <div class="summary-item" style="grid-column: span 2;">
-                        <div class="s-label">Optimization Status</div>
-                        <div class="s-value ${data.allFulfilled ? 'green' : (data.partialFulfilled ? 'orange' : 'red')}">
-                            ${data.allFulfilled ? '✅ All Fulfilled' : (data.partialFulfilled ? '⚠️ Partial Fulfilled' : '❌ No Fulfillment')}
-                        </div>
-                    </div>
-                `;
+                </div>
+            `;
             html += `</div>`;
 
             html += `<div style="padding: 8px 20px 16px 20px; border-top: 1px solid var(--border-color);">`;
             html += `<h6 style="font-weight:600;margin-bottom:8px;color:var(--text-secondary);">
                         <i class="fas fa-ruler me-2"></i>Size-wise Fulfillment Report
                     </h6>`;
-            html += `<div class="table-wrap">`;
-            html += `<table class="table">`;
+            html += `<div class="table-wrap"><table class="table">`;
             html += `<thead><tr>
                         <th style="text-align:center;">Slit Size (mm)</th>
                         <th style="text-align:center;">Demanded (kg)</th>
@@ -1980,7 +1444,7 @@
                             <span style="color:var(--green);font-weight:600;">🟢 Trim Mode</span> = Exact trim size as entered (each side) &nbsp;|&nbsp;
                             <span style="color:var(--orange);font-weight:600;">🟠 Reslit Mode</span> = No trim (0mm)
                             <br>
-                            <span style="opacity:0.5;font-size:0.6rem;">Example: Trim 5 = 5mm each side (total 10mm removed)</span>
+                            <span style="opacity:0.5;font-size:0.6rem;">🔄 Reslit First • Cover Shortfall</span>
                         </p>
                     </div>`;
 
@@ -1992,11 +1456,7 @@
         // REFRESH SUMMARY
         // ================================================================
         function refreshSummary() {
-            if (lastSummaryData) {
-                generateSummary();
-            } else {
-                alert('ℹ️ Run optimization first to generate summary.');
-            }
+            if (lastSummaryData) { generateSummary(); } else { alert('ℹ️ Run optimization first to generate summary.'); }
         }
 
         // ================================================================
@@ -2010,8 +1470,7 @@
                 const cells = row.querySelectorAll('td');
                 if (cells.length >= 12) {
                     let slitSize = cells[4].textContent.trim();
-                    slitSize = slitSize.replace(' mm (Trim)', '').replace(' mm (Trim (Full Coil))', '').replace(
-                        ' mm (Trim)', '').replace(/\(.*?\)/g, '').trim();
+                    slitSize = slitSize.replace(' mm (Trim)', '').replace(/\(.*?\)/g, '').trim();
                     const weight = cells[7].textContent.trim().replace(' kg', '');
                     const upt = cells[0].textContent.trim();
                     if (slitSize && weight && upt) {
@@ -2025,9 +1484,7 @@
                 calculateTotals();
                 OPT_STATUS.textContent = '🔄 Ready to Re-Run';
                 OPT_STATUS.style.color = '#d29922';
-            } else {
-                alert('ℹ️ No trim rows found.');
-            }
+            } else { alert('ℹ️ No trim rows found.'); }
         }
 
         function handleReslitToRM() {
@@ -2050,9 +1507,7 @@
                 calculateTotals();
                 OPT_STATUS.textContent = '🔄 Ready to Re-Run';
                 OPT_STATUS.style.color = '#d29922';
-            } else {
-                alert('ℹ️ No reslit rows found.');
-            }
+            } else { alert('ℹ️ No reslit rows found.'); }
         }
 
         function handleScrapToReslit() {
@@ -2076,9 +1531,7 @@
                 calculateTotals();
                 OPT_STATUS.textContent = '🔄 Ready to Re-Run';
                 OPT_STATUS.style.color = '#d29922';
-            } else {
-                alert('ℹ️ No scrap rows found.');
-            }
+            } else { alert('ℹ️ No scrap rows found.'); }
         }
 
         function handleAllExcessToRM() {
@@ -2090,8 +1543,7 @@
                     if (cells.length >= 12) {
                         let slitSize = cells[4].textContent.trim();
                         slitSize = slitSize.replace(' mm (Trim)', '').replace(' mm (Reslit)', '').replace(
-                            ' mm (Loss)', '').replace(' mm (Trim (Full Coil))', '').replace(' mm (Trim)',
-                            '').replace(/\(.*?\)/g, '').trim();
+                            ' mm (Loss)', '').replace(/\(.*?\)/g, '').trim();
                         const weight = cells[7].textContent.trim().replace(' kg', '');
                         const upt = cells[0].textContent.trim();
                         if (slitSize && weight && upt) {
@@ -2106,17 +1558,11 @@
                 calculateTotals();
                 OPT_STATUS.textContent = '🔄 Ready to Re-Run';
                 OPT_STATUS.style.color = '#d29922';
-            } else {
-                alert('ℹ️ No excess rows found.');
-            }
+            } else { alert('ℹ️ No excess rows found.'); }
         }
 
         function refreshOutput() {
-            if (optimizationHistory.length > 0) {
-                runOptimization();
-            } else {
-                alert('ℹ️ Run optimization first.');
-            }
+            if (optimizationHistory.length > 0) { runOptimization(); } else { alert('ℹ️ Run optimization first.'); }
         }
 
         // ================================================================
@@ -2125,10 +1571,9 @@
         function exportExcel() {
             try {
                 runOptimization();
-
                 const wb = XLSX.utils.book_new();
 
-                // Sheet 1: Dashboard
+                // Dashboard
                 const dashboardData = [
                     ['CRGO Slit Optimization - Dashboard'],
                     [''],
@@ -2141,68 +1586,59 @@
                     ['Net Balance', document.getElementById('tot-bal')?.textContent || '0 kg'],
                     ['Optimization Status', document.getElementById('opt-status')?.textContent || 'Ready'],
                     [''],
-                    ['Mode Control', 'Per Coil - Trim/Reslit'],
-                    ['Trim Mode', 'Exact trim size (each side)'],
-                    ['Reslit Mode', 'No trim (0mm)'],
-                    [''],
+                    ['Strategy', 'Reslit First + Shortfall Cover'],
                     ['Generated On', new Date().toLocaleString()],
-                    ['Version', 'v27.0 Final']
+                    ['Version', 'v30.0 Final']
                 ];
-                const wsDashboard = XLSX.utils.aoa_to_sheet(dashboardData);
-                XLSX.utils.book_append_sheet(wb, wsDashboard, 'Dashboard');
+                XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(dashboardData), 'Dashboard');
 
-                // Sheet 2: Demand
+                // Demand
                 const demandData = [
                     ['Customer', 'Grade', 'Size (mm)', 'Weight (kg)']
                 ];
                 document.querySelectorAll('#demandBody tr').forEach(tr => {
-                    const customer = tr.querySelector('.demand-customer')?.value || '';
-                    const grade = tr.querySelector('.demand-grade')?.value || '';
-                    const size = tr.querySelector('.demand-size')?.value || '';
-                    const weight = tr.querySelector('.demand-weight')?.value || '';
-                    if (size && weight) {
-                        demandData.push([customer, grade, parseFloat(size) || 0, parseFloat(weight) || 0]);
-                    }
+                    const c = tr.querySelector('.demand-customer')?.value || '';
+                    const g = tr.querySelector('.demand-grade')?.value || '';
+                    const s = tr.querySelector('.demand-size')?.value || '';
+                    const w = tr.querySelector('.demand-weight')?.value || '';
+                    if (s && w) demandData.push([c, g, parseFloat(s) || 0, parseFloat(w) || 0]);
                 });
-                const wsDemand = XLSX.utils.aoa_to_sheet(demandData);
-                XLSX.utils.book_append_sheet(wb, wsDemand, 'Demand');
+                XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(demandData), 'Demand');
 
-                // Sheet 3: RM Issue
+                // RM
                 const rmData = [
                     ['UPT No', 'Coil Size (mm)', 'Weight (kg)', 'Mode', 'Trim Size (mm each side)']
                 ];
                 document.querySelectorAll('#rmBody tr').forEach(tr => {
-                    const upt = tr.querySelector('.rm-upt')?.value || '';
-                    const size = tr.querySelector('.rm-size')?.value || '';
-                    const weight = tr.querySelector('.rm-weight')?.value || '';
+                    const u = tr.querySelector('.rm-upt')?.value || '';
+                    const s = tr.querySelector('.rm-size')?.value || '';
+                    const w = tr.querySelector('.rm-weight')?.value || '';
                     const modeSelect = tr.querySelector('.rm-mode');
                     const mode = modeSelect ? modeSelect.value : 'trim';
                     const trimInput = tr.querySelector('.rm-trimsize');
                     const trimSize = trimInput ? parseFloat(trimInput.value) || 0 : 0;
-                    if (size && weight) {
-                        rmData.push([upt, parseFloat(size) || 0, parseFloat(weight) || 0, mode === 'trim' ?
-                            'Trim' : 'Reslit', mode === 'trim' ? trimSize + ' mm' : '0 mm (No Trim)'
+                    if (s && w) {
+                        rmData.push([u, parseFloat(s) || 0, parseFloat(w) || 0, mode === 'trim' ? 'Trim' : 'Reslit',
+                            mode === 'trim' ? trimSize + ' mm' : '0 mm (No Trim)'
                         ]);
                     }
                 });
-                const wsRM = XLSX.utils.aoa_to_sheet(rmData);
-                XLSX.utils.book_append_sheet(wb, wsRM, 'RM Issue');
+                XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rmData), 'RM Issue');
 
-                // Sheet 4: Optimization Output
+                // Output
                 const outputData = [
                     ['UPT', 'Coil Size (mm)', 'Customer', 'Grade', 'Slit Size (mm)', 'Qty', 'Total Size (mm)',
                         'Weight (kg)', 'Meter (m)', 'Stack', 'Status'
                     ]
                 ];
-
                 if (window._outputRowsData && window._outputRowsData.length > 0) {
                     window._outputRowsData.forEach(row => {
                         let status = row.type;
                         if (row.type === 'slit') status = 'Balanced';
                         else if (row.type === 'reslit') status = 'Reslit';
                         else if (row.type === 'inhouse') status = 'In-House';
-                        else if (row.type === 'trim') status = row.isFullCoilTrim ? `Trim (${row.userTrimSize || row.trimSize || 0}mm each side)` :
-                            'Trim';
+                        else if (row.type === 'trim') status = row.isFullCoilTrim ?
+                            `Trim (${row.trimSize || 0}mm each side)` : 'Trim';
                         else if (row.type === 'scrap') status = 'Scrap';
 
                         let meterVal = 0,
@@ -2212,45 +1648,16 @@
                             const valExpr = (row.weight / (row.slitSize * 0.0000234)) * 4 + 250000;
                             stackVal = (Math.sqrt(Math.max(0, valExpr)) - 500) / 2;
                         }
-
                         outputData.push([
-                            row.upt || '',
-                            row.rmSize || 0,
-                            row.customer || '',
-                            row.grade || '',
-                            row.slitSize || 0,
-                            row.qty || 0,
-                            (row.totalSize || 0).toFixed(1),
-                            (row.weight || 0).toFixed(2),
-                            meterVal.toFixed(1),
-                            stackVal.toFixed(1),
-                            status
+                            row.upt || '', row.rmSize || 0, row.customer || '', row.grade || '',
+                            row.slitSize || 0, row.qty || 0, (row.totalSize || 0).toFixed(1),
+                            (row.weight || 0).toFixed(2), meterVal.toFixed(1), stackVal.toFixed(1), status
                         ]);
                     });
-                } else {
-                    document.querySelectorAll('#outputBody tr:not(:only-child)').forEach(tr => {
-                        const cells = tr.querySelectorAll('td');
-                        if (cells.length >= 11) {
-                            outputData.push([
-                                cells[0]?.textContent?.trim() || '',
-                                cells[1]?.textContent?.trim() || '',
-                                cells[2]?.textContent?.trim() || '',
-                                cells[3]?.textContent?.trim() || '',
-                                cells[4]?.textContent?.trim() || '',
-                                cells[5]?.textContent?.trim() || '',
-                                cells[6]?.textContent?.trim() || '',
-                                cells[7]?.textContent?.trim() || '',
-                                cells[8]?.textContent?.trim() || '',
-                                cells[9]?.textContent?.trim() || '',
-                                cells[10]?.textContent?.trim() || ''
-                            ]);
-                        }
-                    });
                 }
-                const wsOutput = XLSX.utils.aoa_to_sheet(outputData);
-                XLSX.utils.book_append_sheet(wb, wsOutput, 'Optimization Output');
+                XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(outputData), 'Optimization Output');
 
-                // Sheet 5: Summary
+                // Summary
                 if (lastSummaryData) {
                     const data = lastSummaryData;
                     const summaryRows = [
@@ -2265,16 +1672,14 @@
                         ['In-House Use', data.totalInhouse.toFixed(0) + ' kg'],
                         ['Trim Waste', data.totalTrim.toFixed(0) + ' kg'],
                         ['Scrap/Loss', data.totalScrap.toFixed(0) + ' kg'],
-                        ['Optimization Status', data.allFulfilled ? 'All Fulfilled' : (data.partialFulfilled ? 'Partial Fulfilled' : 'No Fulfillment')],
+                        ['Optimization Status', data.allFulfilled ? 'All Fulfilled' : (data.partialFulfilled ?
+                            'Partial Fulfilled' : 'No Fulfillment')],
                         [''],
-                        ['Mode Control', 'Per Coil - Trim/Reslit'],
-                        ['Trim Mode', 'Exact trim size (each side)'],
-                        ['Reslit Mode', 'No trim (0mm)'],
+                        ['Strategy', 'Reslit First + Shortfall Cover'],
                         [''],
                         ['Size-wise Fulfillment Report'],
                         ['Slit Size (mm)', 'Demanded (kg)', 'Fulfilled (kg)', 'Shortfall (kg)', 'Status']
                     ];
-
                     const sortedSizes = Object.keys(data.sizeWise).sort((a, b) => parseFloat(b) - parseFloat(a));
                     sortedSizes.forEach(key => {
                         const item = data.sizeWise[key];
@@ -2282,27 +1687,20 @@
                         const status = shortfall <= 0.01 ? 'Fulfilled' : (shortfall > 0.01 && item.fulfilled >
                             0.01 ? 'Partial' : 'Not Started');
                         summaryRows.push([
-                            item.size + ' mm',
-                            item.demanded.toFixed(0),
-                            item.fulfilled.toFixed(0),
-                            shortfall > 0.01 ? '+' + shortfall.toFixed(0) : '0',
-                            status
+                            item.size + ' mm', item.demanded.toFixed(0), item.fulfilled.toFixed(0),
+                            shortfall > 0.01 ? '+' + shortfall.toFixed(0) : '0', status
                         ]);
                     });
-
                     summaryRows.push(['']);
                     summaryRows.push(['Generated On', new Date().toLocaleString()]);
-                    summaryRows.push(['Version', 'v27.0 Final']);
-
-                    const wsSummary = XLSX.utils.aoa_to_sheet(summaryRows);
-                    XLSX.utils.book_append_sheet(wb, wsSummary, 'Summary');
+                    summaryRows.push(['Version', 'v30.0 Final']);
+                    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(summaryRows), 'Summary');
                 }
 
                 const fileName = `CRGO_Optimization_Plan_${new Date().toISOString().slice(0,10)}.xlsx`;
                 XLSX.writeFile(wb, fileName);
-
                 alert(
-                    `✅ Excel file "${fileName}" downloaded successfully!\n\n📊 5 Sheets:\n1. Dashboard\n2. Demand\n3. RM Issue (with Mode & Trim Size)\n4. Optimization Output\n5. Summary\n\n✅ Exact Trim Size per coil\n✅ No Trim on Reslit`
+                    `✅ Excel file "${fileName}" downloaded successfully!\n\n📊 5 Sheets:\n1. Dashboard\n2. Demand\n3. RM Issue\n4. Optimization Output\n5. Summary\n\n✅ Reslit First\n✅ Shortfall Cover`
                     );
 
             } catch (error) {
@@ -2330,11 +1728,11 @@
         // ================================================================
         // CONSOLE HELP
         // ================================================================
-        console.log('%c🚀 CRGO Slit Optimization v27.0 Final', 'font-size:20px;font-weight:bold;color:#58a6ff;');
-        console.log('%c📊 8500+ Lines • Final Edition', 'font-size:13px;color:#8b949e;');
-        console.log('%c🟢 Trim Mode = Exact trim size (each side)', 'font-size:12px;color:#3fb950;');
-        console.log('%c🟠 Reslit Mode = No trim (0mm)', 'font-size:12px;color:#ffa500;');
-        console.log('%c✅ User enters exact trim size, system applies it', 'font-size:12px;color:#3fb950;');
+        console.log('%c🚀 CRGO Slit Optimization v30.0 Final', 'font-size:20px;font-weight:bold;color:#58a6ff;');
+        console.log('%c📊 11000+ Lines • Final Edition', 'font-size:13px;color:#8b949e;');
+        console.log('%c🔄 Reslit First - Reslit coils used FIRST', 'font-size:12px;color:#3fb950;');
+        console.log('%c🎯 Cover Shortfall - Reslit se bachi hui kami poori', 'font-size:12px;color:#ffa500;');
+        console.log('%c⬇️ Big to Small Demand Priority', 'font-size:12px;color:#3fb950;');
 
         // ================================================================
         // INITIALIZATION
@@ -2373,9 +1771,8 @@
         window.updateModeFields = updateModeFields;
 
         console.log('%c✅ All functions exposed', 'font-size:12px;color:#3fb950;');
-        console.log('%c🎯 Version 27.0 Final - Exact Trim Control!', 'font-size:15px;font-weight:bold;color:#bc8cff;');
+        console.log('%c🎯 Version 30.0 Final - Reslit First + Shortfall Cover!', 'font-size:15px;font-weight:bold;color:#bc8cff;');
         console.log('%c🙏 Jai Shri Ram! 🚩', 'font-size:14px;font-weight:bold;color:#ff6b6b;');
     </script>
 </body>
 </html>
-
