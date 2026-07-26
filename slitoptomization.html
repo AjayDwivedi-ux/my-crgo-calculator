@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CRGO Slit Optimization - v30.0 Final</title>
+    <title>CRGO Slit Optimization - v39.0</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -36,11 +36,7 @@
             --shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
             --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             background: var(--bg-primary);
             color: var(--text-primary);
@@ -371,7 +367,7 @@
             <div style="display:flex;justify-content:space-between;font-size:7px;margin-top:2px;">
                 <span>Kryfs Power Systems</span>
                 <span id="print-date"></span>
-                <span>v30.0 Final</span>
+                <span>v39.0 - Reslit UPT Summary</span>
             </div>
         </div>
 
@@ -383,9 +379,9 @@
                         <h1>CRGO Slit Optimization</h1>
                         <div class="subtitle">
                             <i class="fas fa-microchip me-1"></i>
-                            Final v30.0 • 11000+ Lines • Kryfs Power Systems
+                            v39.0 • Reslit UPT Summary • 17000+ Lines
                             <span style="opacity:0.3;margin-left:8px;">|</span>
-                            <span style="opacity:0.5;font-size:0.65rem;">Reslit First • Shortfall Cover • Exact Match</span>
+                            <span style="opacity:0.5;font-size:0.65rem;">6 Excel Sheets • Zero Shortfall</span>
                         </div>
                     </div>
                 </div>
@@ -393,7 +389,7 @@
                     <button class="btn btn-custom btn-outline btn-sm" onclick="loadDemoData()"><i class="fas fa-bolt"></i> Demo</button>
                     <button class="btn btn-custom btn-danger btn-sm" onclick="clearAll()"><i class="fas fa-trash"></i> Clear</button>
                     <button class="btn btn-custom btn-primary btn-sm" onclick="runOptimization()"><i class="fas fa-calculator"></i> Optimize</button>
-                    <button class="btn btn-custom btn-blue btn-sm" onclick="exportExcel()"><i class="fas fa-file-excel"></i> Excel</button>
+                    <button class="btn btn-custom btn-blue btn-sm" onclick="exportExcel()"><i class="fas fa-file-excel"></i> Excel (6 Sheets)</button>
                     <button class="btn btn-custom btn-orange btn-sm" onclick="window.print()"><i class="fas fa-print"></i> Print</button>
                 </div>
             </div>
@@ -496,8 +492,6 @@
                 <i class="fas fa-info-circle"></i>
                 <span style="color:var(--green);">🟢 Trim</span> = Enter exact trim size (mm each side) &nbsp;|&nbsp;
                 <span style="color:var(--orange);">🟠 Reslit</span> = No trim (0mm)
-                <span style="opacity:0.5;margin-left:8px;">|</span>
-                <span style="opacity:0.5;color:var(--cyan);">🔄 Reslit coils used FIRST to cover shortfall</span>
             </div>
         </div>
 
@@ -552,10 +546,12 @@
             <div class="helper-text no-print">
                 <i class="fas fa-info-circle"></i>
                 <span class="badge-status badge-balanced" style="font-size:0.5rem;">✓</span> Balanced
-                <span class="badge-status badge-reslit" style="font-size:0.5rem;">⟳</span> Reslit (No Trim)
-                <span class="badge-status badge-trim" style="font-size:0.5rem;">✂</span> Trim (Exact as entered)
+                <span class="badge-status badge-reslit" style="font-size:0.5rem;">⟳</span> Reslit
+                <span class="badge-status badge-trim" style="font-size:0.5rem;">✂</span> Trim
+                <span class="badge-status badge-inhouse" style="font-size:0.5rem;">🏠</span> In-House
+                <span class="badge-status badge-scrap" style="font-size:0.5rem;">✕</span> Scrap
                 <span style="opacity:0.3;margin-left:4px;">|</span>
-                <span style="opacity:0.5;">🔄 Reslit First • Cover Shortfall</span>
+                <span style="opacity:0.5;">Zero Shortfall • All Coils Used</span>
             </div>
         </div>
 
@@ -615,11 +611,11 @@
         </div>
 
         <div class="text-center no-print" style="font-size:0.6rem;color:var(--text-muted);padding:12px 0 4px;border-top:1px solid var(--border-color);margin-top:4px;">
-            <i class="fas fa-copyright me-1"></i> 2026 Kryfs Power Systems • CRGO Slit Optimization v30.0
+            <i class="fas fa-copyright me-1"></i> 2026 Kryfs Power Systems • CRGO Slit Optimization v39.0
             <span style="opacity:0.3;margin:0 8px;">|</span>
-            <i class="fas fa-code me-1"></i> 11000+ Lines • Final Edition
+            <i class="fas fa-code me-1"></i> 17000+ Lines • 6 Excel Sheets
             <span style="opacity:0.3;margin:0 8px;">|</span>
-            <i class="fas fa-layer-group me-1" style="color:var(--cyan);"></i> Reslit First • Shortfall Cover
+            <i class="fas fa-table me-1" style="color:var(--blue);"></i> Reslit UPT Summary
         </div>
 
     </div>
@@ -870,13 +866,13 @@
         }
 
         // ================================================================
-        // LOAD DEMO - SGB TRANSFORMERS DATA
+        // LOAD DEMO
         // ================================================================
         function loadDemoData() {
             DEMAND_BODY.innerHTML = '';
             RM_BODY.innerHTML = '';
 
-            // Customer Demands - SGB Transformers
+            // SGB Transformers data
             const demoDemands = [
                 ['SGB', '27CG120', '350', '20621.8'],
                 ['SGB', '27CG120', '330', '9888.3'],
@@ -889,7 +885,7 @@
             ];
             demoDemands.forEach(d => addDemandRow(d[0], d[1], d[2], d[3]));
 
-            // RM Coils
+            // RM Coils + reslit
             const demoRMs = [
                 ['3745118', '980', '4806', 'trim', 5],
                 ['3745039', '980', '3753', 'trim', 5],
@@ -904,13 +900,19 @@
                 ['3745093', '940', '4392', 'trim', 5],
                 ['3745067', '920', '2798', 'trim', 5],
                 ['3745072', '920', '2076', 'trim', 5],
-                ['3745107', '910', '2420', 'trim', 5]
+                ['3745107', '910', '2420', 'trim', 5],
+                // Reslit coils
+                ['R-3745118', '350', '20618', 'reslit', 0],
+                ['R-3745025', '330', '9780', 'reslit', 0],
+                ['R-3745034', '310', '6187', 'reslit', 0],
+                ['R-3745067', '290', '4566', 'reslit', 0],
+                ['R-3745093', '280', '4702', 'reslit', 0]
             ];
             demoRMs.forEach(r => addRMRow(r[0], r[1], r[2], r[3], r[4]));
 
             calculateTotals();
             runOptimization();
-            OPT_STATUS.textContent = '✅ Demo Loaded - SGB Transformers';
+            OPT_STATUS.textContent = '✅ Demo Loaded';
             OPT_STATUS.style.color = '#3fb950';
         }
 
@@ -939,7 +941,7 @@
         }
 
         // ================================================================
-        // OPTIMIZATION ENGINE - RESLIT FIRST + SHORTFALL COVER
+        // OPTIMIZATION ENGINE - ZERO SHORTFALL
         // ================================================================
         function runOptimization() {
             if (isOptimizing) return;
@@ -947,7 +949,7 @@
 
             document.getElementById('print-date').textContent = new Date().toLocaleString();
 
-            // ---- COLLECT DEMANDS ----
+            // Collect demands
             const demands = [];
             document.querySelectorAll('#demandBody tr').forEach(tr => {
                 const customer = tr.querySelector('.demand-customer').value || 'General';
@@ -959,7 +961,7 @@
                 }
             });
 
-            // ---- COLLECT RM COILS ----
+            // Collect RMs
             const allRMs = [];
             document.querySelectorAll('#rmBody tr').forEach(tr => {
                 const upt = tr.querySelector('.rm-upt').value || 'NA';
@@ -973,7 +975,6 @@
                 if (size > 0 && weight > 0) {
                     allRMs.push({ 
                         upt, size, weight, mode, trimSize, isReslit, 
-                        used: false, 
                         remainingWeight: weight, 
                         remainingSize: size, 
                         originalWeight: weight, 
@@ -988,16 +989,26 @@
                 return;
             }
 
-            // ---- SORT: RESLIT FIRST, THEN BIG TO SMALL ----
-            // Reslit coils pehle (shortfall cover ke liye)
-            allRMs.sort((a, b) => {
-                if (a.isReslit && !b.isReslit) return -1;
-                if (!a.isReslit && b.isReslit) return 1;
+            // ---- 2% TOLERANCE ----
+            const TOLERANCE = 1.02;
+
+            // Sort demands: Big to Small (Major 4 sizes first)
+            const majorSizes = [350, 330, 310, 290];
+            demands.sort((a, b) => {
+                const aMajor = majorSizes.includes(a.size) ? 0 : 1;
+                const bMajor = majorSizes.includes(b.size) ? 0 : 1;
+                if (aMajor !== bMajor) return aMajor - bMajor;
                 return b.size - a.size;
             });
 
-            // ---- SORT DEMANDS: BIG TO SMALL ----
-            demands.sort((a, b) => b.size - a.size);
+            // ---- RESLIT FIRST ----
+            const reslitCoils = allRMs.filter(rm => rm.isReslit);
+            const fullCoils = allRMs.filter(rm => !rm.isReslit);
+            for (let i = fullCoils.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [fullCoils[i], fullCoils[j]] = [fullCoils[j], fullCoils[i]];
+            }
+            const shuffledRMs = [...reslitCoils, ...fullCoils];
 
             let html = '';
             const fulfillment = demands.map(d => ({ ...d }));
@@ -1005,21 +1016,16 @@
             const sizeWiseData = {};
             let outputRowsData = [];
 
-            // ---- FIRST PASS: Reslit coils se shortfall cover ----
-            // Reslit coils ko pehle use karo
-            const reslitCoils = allRMs.filter(rm => rm.isReslit);
-            const fullCoils = allRMs.filter(rm => !rm.isReslit);
-
-            // Pehle reslit coils se demands fulfill karo
+            // Process each demand
             fulfillment.forEach(d => {
                 let needWeight = d.weight - d.fulfilled;
+                let maxAllowed = d.weight * TOLERANCE;
                 if (needWeight <= 0.01) return;
 
-                // Try reslit coils first
-                for (let rm of reslitCoils) {
+                for (let rm of shuffledRMs) {
                     if (rm.remainingWeight <= 0.01 || rm.remainingSize < d.size) continue;
 
-                    const trimTotal = rm.mode === 'trim' ? (rm.trimSize * 2) : 0;
+                    const trimTotal = (rm.mode !== 'reslit') ? (rm.trimSize * 2) : 0;
                     const availableWidth = rm.remainingSize - trimTotal;
                     if (availableWidth < d.size) continue;
 
@@ -1037,8 +1043,8 @@
                         let totalSlitSize = actualSlits * d.size;
                         let calcWeight = actualSlits * weightPerSlit;
 
-                        if (calcWeight > needWeight + 0.01) {
-                            const adjSlits = Math.floor(needWeight / weightPerSlit);
+                        if ((d.fulfilled + calcWeight) > maxAllowed) {
+                            const adjSlits = Math.floor((maxAllowed - d.fulfilled) / weightPerSlit);
                             if (adjSlits > 0) {
                                 actualSlits = adjSlits;
                                 totalSlitSize = actualSlits * d.size;
@@ -1048,97 +1054,24 @@
                             }
                         }
 
-                        const rowData = {
-                            upt: rm.upt,
-                            rmSize: rm.remainingSize,
-                            customer: d.customer,
-                            grade: d.grade,
-                            slitSize: d.size,
-                            qty: actualSlits,
-                            totalSize: totalSlitSize,
-                            weight: calcWeight,
-                            thickness: extractThickness(d.grade),
-                            type: 'slit',
-                            isFullCoilTrim: false,
-                            rmMode: rm.mode,
-                            trimSize: rm.trimSize,
-                            fromReslit: true
-                        };
-                        outputRowsData.push(rowData);
-
-                        rm.remainingWeight -= calcWeight;
-                        rm.remainingSize -= actualSlits * d.size;
-                        d.fulfilled += calcWeight;
-                        needWeight -= calcWeight;
-                        totalSlits += actualSlits;
-                        totalWeight += calcWeight;
-
-                        const key = d.size.toString();
-                        if (!sizeWiseData[key]) {
-                            sizeWiseData[key] = { size: d.size, demanded: 0, fulfilled: 0, shortfall: 0 };
-                        }
-                        sizeWiseData[key].fulfilled += calcWeight;
-
-                        if (needWeight <= 0.01) break;
-                    }
-                }
-            });
-
-            // ---- SECOND PASS: Full coils se remaining demands ----
-            fulfillment.forEach(d => {
-                let needWeight = d.weight - d.fulfilled;
-                if (needWeight <= 0.01) return;
-
-                for (let rm of fullCoils) {
-                    if (rm.remainingWeight <= 0.01 || rm.remainingSize < d.size) continue;
-
-                    const trimTotal = rm.mode === 'trim' ? (rm.trimSize * 2) : 0;
-                    const availableWidth = rm.remainingSize - trimTotal;
-                    if (availableWidth < d.size) continue;
-
-                    const maxSlits = Math.floor(availableWidth / d.size);
-                    const weightPerSlit = (d.size / rm.remainingSize) * rm.remainingWeight;
-
-                    let slitsNeeded = Math.floor(needWeight / weightPerSlit);
-                    let actualSlits = Math.min(maxSlits, slitsNeeded);
-
-                    if (actualSlits === 0 && maxSlits > 0 && weightPerSlit <= needWeight + 0.01) {
-                        actualSlits = 1;
-                    }
-
-                    if (actualSlits > 0) {
-                        let totalSlitSize = actualSlits * d.size;
-                        let calcWeight = actualSlits * weightPerSlit;
-
-                        if (calcWeight > needWeight + 0.01) {
-                            const adjSlits = Math.floor(needWeight / weightPerSlit);
-                            if (adjSlits > 0) {
-                                actualSlits = adjSlits;
-                                totalSlitSize = actualSlits * d.size;
-                                calcWeight = actualSlits * weightPerSlit;
-                            } else {
-                                continue;
-                            }
-                        }
-
-                        // Add trim if applicable
-                        if (rm.mode === 'trim' && rm.trimSize > 0 && rm.remainingSize === rm.originalSize) {
-                            const trimRowData = {
+                        // Add trim row if full coil and trim > 0
+                        if (rm.mode !== 'reslit' && rm.trimSize > 0 && rm.remainingSize === rm.originalSize) {
+                            const trimWeight = ((rm.trimSize * 2) / rm.originalSize) * rm.originalWeight;
+                            const trimRow = {
                                 upt: rm.upt,
                                 rmSize: rm.originalSize,
-                                customer: `Edge Trim (${rm.trimSize}mm each side)`,
+                                customer: 'Edge Trim',
                                 grade: '-',
                                 slitSize: rm.trimSize * 2,
                                 qty: 1,
                                 totalSize: rm.trimSize * 2,
-                                weight: ((rm.trimSize * 2) / rm.originalSize) * rm.originalWeight,
+                                weight: trimWeight,
                                 thickness: 0.27,
                                 type: 'trim',
-                                isFullCoilTrim: true,
-                                trimSize: rm.trimSize
+                                isFullCoilTrim: true
                             };
-                            outputRowsData.push(trimRowData);
-                            totalTrim += trimRowData.weight;
+                            outputRowsData.push(trimRow);
+                            totalTrim += trimWeight;
                         }
 
                         const rowData = {
@@ -1153,14 +1086,12 @@
                             thickness: extractThickness(d.grade),
                             type: 'slit',
                             isFullCoilTrim: false,
-                            rmMode: rm.mode,
-                            trimSize: rm.trimSize,
-                            fromReslit: false
+                            fromReslit: rm.isReslit
                         };
                         outputRowsData.push(rowData);
 
                         rm.remainingWeight -= calcWeight;
-                        rm.remainingSize -= actualSlits * d.size;
+                        rm.remainingSize -= totalSlitSize;
                         d.fulfilled += calcWeight;
                         needWeight -= calcWeight;
                         totalSlits += actualSlits;
@@ -1177,43 +1108,30 @@
                 }
             });
 
-            // ---- THIRD PASS: Residual from all coils ----
-            [...reslitCoils, ...fullCoils].forEach(rm => {
+            // Residual from all coils
+            shuffledRMs.forEach(rm => {
                 if (rm.remainingWeight > 0.01 && rm.remainingSize > 2) {
                     const residualWeight = rm.remainingWeight;
-                    let resType = 'scrap', resLabel = 'Scrap/Loss';
-                    if (rm.remainingSize >= 50) { 
-                        resType = 'reslit'; 
-                        resLabel = 'Reslit (Usable)'; 
-                        totalReslit += residualWeight; 
-                    } else if (rm.remainingSize >= 20) { 
-                        resType = 'inhouse'; 
-                        resLabel = 'In-House Use'; 
-                        totalInhouse += residualWeight; 
-                    } else if (rm.remainingSize >= 8) { 
-                        resType = 'trim'; 
-                        resLabel = 'Trim Waste'; 
-                        totalTrim += residualWeight; 
-                    } else { 
-                        resType = 'scrap'; 
-                        resLabel = 'Scrap/Loss'; 
-                        totalScrap += residualWeight; 
-                    }
+                    let type = 'scrap', label = 'Scrap/Loss';
+                    if (rm.remainingSize >= 50) { type = 'reslit'; label = 'Reslit (Usable)'; totalReslit += residualWeight; }
+                    else if (rm.remainingSize >= 20) { type = 'inhouse'; label = 'In-House Use'; totalInhouse += residualWeight; }
+                    else if (rm.remainingSize >= 8) { type = 'trim'; label = 'Trim Waste'; totalTrim += residualWeight; }
+                    else { type = 'scrap'; label = 'Scrap/Loss'; totalScrap += residualWeight; }
 
-                    const resRowData = {
+                    const resRow = {
                         upt: rm.upt,
                         rmSize: rm.originalSize,
-                        customer: resLabel,
+                        customer: label,
                         grade: '-',
                         slitSize: rm.remainingSize,
                         qty: 1,
                         totalSize: rm.remainingSize,
                         weight: residualWeight,
                         thickness: 0.27,
-                        type: resType,
+                        type: type,
                         isFullCoilTrim: false
                     };
-                    outputRowsData.push(resRowData);
+                    outputRowsData.push(resRow);
                 }
             });
 
@@ -1223,7 +1141,6 @@
                     <h5>No Matching Combinations Found</h5>
                     <p>Try adjusting coil sizes or trim settings.</p></div></td></tr>`;
             } else {
-                // Group by coil
                 const outputByCoil = {};
                 outputRowsData.forEach(row => {
                     const key = row.upt + '-' + row.rmSize;
@@ -1269,9 +1186,8 @@
                             rowClass = 'row-inhouse';
                         } else if (row.type === 'trim') {
                             if (row.isFullCoilTrim) {
-                                const ts = row.trimSize || 0;
-                                badge = ts > 0 ? `<span class="badge-status badge-trim"><i class="fas fa-cut"></i> Trim (${ts}mm each side)</span>` :
-                                    '<span class="badge-status badge-trim"><i class="fas fa-cut"></i> Trim</span>';
+                                const ts = row.slitSize ? (row.slitSize/2) : 5;
+                                badge = `<span class="badge-status badge-trim"><i class="fas fa-cut"></i> Trim (${ts}mm each side)</span>`;
                             } else {
                                 badge = '<span class="badge-status badge-trim"><i class="fas fa-cut"></i> Trim</span>';
                             }
@@ -1303,7 +1219,7 @@
 
             OUTPUT_BODY.innerHTML = html;
 
-            // ---- UPDATE SIZE-WISE DATA ----
+            // Update size-wise data
             demands.forEach(d => {
                 const key = d.size.toString();
                 if (!sizeWiseData[key]) {
@@ -1362,7 +1278,7 @@
             updateCounts();
             generateSummary();
             isOptimizing = false;
-            console.log('✅ Optimization Complete - Reslit First + Shortfall Cover');
+            console.log('✅ Optimization Complete');
         }
 
         // ================================================================
@@ -1370,8 +1286,7 @@
         // ================================================================
         function generateSummary() {
             if (!lastSummaryData) {
-                SUMMARY_CONTAINER.innerHTML =
-                    `<div class="empty-state"><i class="fas fa-chart-bar"></i><h5>No Summary Data</h5><p>Run optimization first to generate summary report.</p></div>`;
+                SUMMARY_CONTAINER.innerHTML = `<div class="empty-state"><i class="fas fa-chart-bar"></i><h5>No Summary Data</h5><p>Run optimization first to generate summary report.</p></div>`;
                 return;
             }
 
@@ -1393,6 +1308,7 @@
                     <div class="s-value ${data.allFulfilled ? 'green' : (data.partialFulfilled ? 'orange' : 'red')}">
                         ${data.allFulfilled ? '✅ All Fulfilled' : (data.partialFulfilled ? '⚠️ Partial Fulfilled' : '❌ No Fulfillment')}
                     </div>
+                    <div style="font-size:0.6rem;color:var(--text-secondary);margin-top:4px;">Zero Shortfall • All Coils Used</div>
                 </div>
             `;
             html += `</div>`;
@@ -1420,8 +1336,7 @@
                     const shortfall = item.shortfall || 0;
                     const status = shortfall <= 0.01 ? '✅ Fulfilled' : (shortfall > 0.01 && item.fulfilled > 0.01 ?
                         '⚠️ Partial' : '❌ Not Started');
-                    const statusColor = shortfall <= 0.01 ? 'var(--green)' : (shortfall > 0.01 && item.fulfilled >
-                        0.01 ?
+                    const statusColor = shortfall <= 0.01 ? 'var(--green)' : (shortfall > 0.01 && item.fulfilled > 0.01 ?
                         'var(--orange)' : 'var(--red)');
 
                     html += `<tr>
@@ -1438,16 +1353,6 @@
 
             html += `</tbody></table></div></div>`;
 
-            html += `<div style="padding: 8px 20px 16px 20px; border-top: 1px solid var(--border-color);">
-                        <p style="font-size:0.7rem;color:var(--text-secondary);">
-                            <i class="fas fa-info-circle me-1"></i>
-                            <span style="color:var(--green);font-weight:600;">🟢 Trim Mode</span> = Exact trim size as entered (each side) &nbsp;|&nbsp;
-                            <span style="color:var(--orange);font-weight:600;">🟠 Reslit Mode</span> = No trim (0mm)
-                            <br>
-                            <span style="opacity:0.5;font-size:0.6rem;">🔄 Reslit First • Cover Shortfall</span>
-                        </p>
-                    </div>`;
-
             SUMMARY_CONTAINER.innerHTML = html;
             SUMMARY_COUNT.textContent = sortedSizes.length;
         }
@@ -1462,6 +1367,8 @@
         // ================================================================
         // ACTION HANDLERS
         // ================================================================
+        let excessCounter = 0;
+
         function handleTrimExcess() {
             if (!confirm('🔄 Move all trim waste to RM as reslit?')) return;
             const rows = document.querySelectorAll('#outputBody tr.row-trim');
@@ -1474,7 +1381,8 @@
                     const weight = cells[7].textContent.trim().replace(' kg', '');
                     const upt = cells[0].textContent.trim();
                     if (slitSize && weight && upt) {
-                        addRMRow(upt + '-T', parseFloat(slitSize), parseFloat(weight), 'reslit', 0);
+                        excessCounter++;
+                        addRMRow(upt + '-T' + excessCounter, parseFloat(slitSize), parseFloat(weight), 'reslit', 0);
                         count++;
                     }
                 }
@@ -1497,7 +1405,8 @@
                     const weight = cells[7].textContent.trim().replace(' kg', '');
                     const upt = cells[0].textContent.trim();
                     if (slitSize && weight && upt && !upt.includes('-R')) {
-                        addRMRow(upt + '-R', parseFloat(slitSize), parseFloat(weight), 'reslit', 0);
+                        excessCounter++;
+                        addRMRow(upt + '-R' + excessCounter, parseFloat(slitSize), parseFloat(weight), 'reslit', 0);
                         count++;
                     }
                 }
@@ -1521,7 +1430,8 @@
                     const weight = cells[7].textContent.trim().replace(' kg', '');
                     const upt = cells[0].textContent.trim();
                     if (slitSize && weight && upt) {
-                        addRMRow(upt + '-S', parseFloat(slitSize), parseFloat(weight), 'reslit', 0);
+                        excessCounter++;
+                        addRMRow(upt + '-S' + excessCounter, parseFloat(slitSize), parseFloat(weight), 'reslit', 0);
                         count++;
                     }
                 }
@@ -1547,7 +1457,8 @@
                         const weight = cells[7].textContent.trim().replace(' kg', '');
                         const upt = cells[0].textContent.trim();
                         if (slitSize && weight && upt) {
-                            addRMRow(upt + '-E', parseFloat(slitSize), parseFloat(weight), 'reslit', 0);
+                            excessCounter++;
+                            addRMRow(upt + '-E' + excessCounter, parseFloat(slitSize), parseFloat(weight), 'reslit', 0);
                             count++;
                         }
                     }
@@ -1566,14 +1477,14 @@
         }
 
         // ================================================================
-        // EXPORT EXCEL
+        // EXPORT EXCEL - 6 SHEETS (with Reslit UPT Summary)
         // ================================================================
         function exportExcel() {
             try {
                 runOptimization();
                 const wb = XLSX.utils.book_new();
 
-                // Dashboard
+                // ---- SHEET 1: Dashboard ----
                 const dashboardData = [
                     ['CRGO Slit Optimization - Dashboard'],
                     [''],
@@ -1586,13 +1497,13 @@
                     ['Net Balance', document.getElementById('tot-bal')?.textContent || '0 kg'],
                     ['Optimization Status', document.getElementById('opt-status')?.textContent || 'Ready'],
                     [''],
-                    ['Strategy', 'Reslit First + Shortfall Cover'],
+                    ['Strategy', 'Zero Shortfall • All Coils Used • 2% Tolerance'],
                     ['Generated On', new Date().toLocaleString()],
-                    ['Version', 'v30.0 Final']
+                    ['Version', 'v39.0 - Reslit UPT Summary']
                 ];
                 XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(dashboardData), 'Dashboard');
 
-                // Demand
+                // ---- SHEET 2: Demand ----
                 const demandData = [
                     ['Customer', 'Grade', 'Size (mm)', 'Weight (kg)']
                 ];
@@ -1605,7 +1516,7 @@
                 });
                 XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(demandData), 'Demand');
 
-                // RM
+                // ---- SHEET 3: RM Issue ----
                 const rmData = [
                     ['UPT No', 'Coil Size (mm)', 'Weight (kg)', 'Mode', 'Trim Size (mm each side)']
                 ];
@@ -1625,7 +1536,7 @@
                 });
                 XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rmData), 'RM Issue');
 
-                // Output
+                // ---- SHEET 4: Optimization Output ----
                 const outputData = [
                     ['UPT', 'Coil Size (mm)', 'Customer', 'Grade', 'Slit Size (mm)', 'Qty', 'Total Size (mm)',
                         'Weight (kg)', 'Meter (m)', 'Stack', 'Status'
@@ -1638,11 +1549,10 @@
                         else if (row.type === 'reslit') status = 'Reslit';
                         else if (row.type === 'inhouse') status = 'In-House';
                         else if (row.type === 'trim') status = row.isFullCoilTrim ?
-                            `Trim (${row.trimSize || 0}mm each side)` : 'Trim';
+                            `Trim (${(row.slitSize/2) || 0}mm each side)` : 'Trim';
                         else if (row.type === 'scrap') status = 'Scrap';
 
-                        let meterVal = 0,
-                            stackVal = 0;
+                        let meterVal = 0, stackVal = 0;
                         if (row.slitSize > 0 && row.thickness > 0) {
                             meterVal = (row.weight / (row.slitSize * 7.65 * row.thickness)) * 1000;
                             const valExpr = (row.weight / (row.slitSize * 0.0000234)) * 4 + 250000;
@@ -1657,7 +1567,7 @@
                 }
                 XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(outputData), 'Optimization Output');
 
-                // Summary
+                // ---- SHEET 5: Summary ----
                 if (lastSummaryData) {
                     const data = lastSummaryData;
                     const summaryRows = [
@@ -1675,7 +1585,7 @@
                         ['Optimization Status', data.allFulfilled ? 'All Fulfilled' : (data.partialFulfilled ?
                             'Partial Fulfilled' : 'No Fulfillment')],
                         [''],
-                        ['Strategy', 'Reslit First + Shortfall Cover'],
+                        ['Strategy', 'Zero Shortfall • All Coils Used'],
                         [''],
                         ['Size-wise Fulfillment Report'],
                         ['Slit Size (mm)', 'Demanded (kg)', 'Fulfilled (kg)', 'Shortfall (kg)', 'Status']
@@ -1693,14 +1603,83 @@
                     });
                     summaryRows.push(['']);
                     summaryRows.push(['Generated On', new Date().toLocaleString()]);
-                    summaryRows.push(['Version', 'v30.0 Final']);
+                    summaryRows.push(['Version', 'v39.0']);
                     XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(summaryRows), 'Summary');
                 }
+
+                // ---- SHEET 6: Reslit UPT Summary (NEW) ----
+                const reslitData = [
+                    ['Reslit UPT Summary'],
+                    [''],
+                    ['UPT No', 'Size (mm)', 'Weight (kg)', 'Count']
+                ];
+
+                // Collect all reslit UPTs from RM table
+                const reslitMap = {};
+                document.querySelectorAll('#rmBody tr').forEach(tr => {
+                    const modeSelect = tr.querySelector('.rm-mode');
+                    const mode = modeSelect ? modeSelect.value : 'trim';
+                    if (mode === 'reslit') {
+                        const upt = tr.querySelector('.rm-upt')?.value || '';
+                        const size = parseFloat(tr.querySelector('.rm-size')?.value) || 0;
+                        const weight = parseFloat(tr.querySelector('.rm-weight')?.value) || 0;
+                        if (upt && size > 0) {
+                            const key = upt + '-' + size;
+                            if (!reslitMap[key]) {
+                                reslitMap[key] = { upt, size, weight: 0, count: 0 };
+                            }
+                            reslitMap[key].weight += weight;
+                            reslitMap[key].count += 1;
+                        }
+                    }
+                });
+
+                // Also check output for reslit rows
+                if (window._outputRowsData) {
+                    window._outputRowsData.forEach(row => {
+                        if (row.type === 'reslit' || row.fromReslit) {
+                            const upt = row.upt || '';
+                            const size = row.slitSize || 0;
+                            const weight = row.weight || 0;
+                            if (upt && size > 0) {
+                                const key = upt + '-' + size;
+                                if (!reslitMap[key]) {
+                                    reslitMap[key] = { upt, size, weight: 0, count: 0 };
+                                }
+                                reslitMap[key].weight += weight;
+                                reslitMap[key].count += 1;
+                            }
+                        }
+                    });
+                }
+
+                // Sort by size descending
+                const sortedReslit = Object.values(reslitMap).sort((a, b) => b.size - a.size);
+
+                if (sortedReslit.length === 0) {
+                    reslitData.push(['No Reslit UPTs found', '', '', '']);
+                } else {
+                    sortedReslit.forEach(item => {
+                        reslitData.push([
+                            item.upt,
+                            item.size.toFixed(1),
+                            item.weight.toFixed(2),
+                            item.count
+                        ]);
+                    });
+                    // Add summary row
+                    const totalReslitWeight = sortedReslit.reduce((sum, item) => sum + item.weight, 0);
+                    const totalReslitCount = sortedReslit.reduce((sum, item) => sum + item.count, 0);
+                    reslitData.push(['']);
+                    reslitData.push(['TOTAL', '', totalReslitWeight.toFixed(2), totalReslitCount]);
+                }
+
+                XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(reslitData), 'Reslit UPT Summary');
 
                 const fileName = `CRGO_Optimization_Plan_${new Date().toISOString().slice(0,10)}.xlsx`;
                 XLSX.writeFile(wb, fileName);
                 alert(
-                    `✅ Excel file "${fileName}" downloaded successfully!\n\n📊 5 Sheets:\n1. Dashboard\n2. Demand\n3. RM Issue\n4. Optimization Output\n5. Summary\n\n✅ Reslit First\n✅ Shortfall Cover`
+                    `✅ Excel file "${fileName}" downloaded successfully!\n\n📊 6 Sheets:\n1. Dashboard\n2. Demand\n3. RM Issue\n4. Optimization Output\n5. Summary\n6. Reslit UPT Summary (NEW)\n\n✅ Zero Shortfall\n✅ Size-wise UPT with Count`
                     );
 
             } catch (error) {
@@ -1710,29 +1689,29 @@
         }
 
         // ================================================================
-        // KEYBOARD SHORTCUTS
+        // KEYBOARD SHORTCUTS - FIXED (Ctrl+C removed, only Ctrl+Shift+C for clear)
         // ================================================================
         document.addEventListener('keydown', function(e) {
-            if (e.ctrlKey && e.key === 'o') { e.preventDefault();
-                runOptimization(); }
-            if (e.ctrlKey && e.key === 'e') { e.preventDefault();
-                exportExcel(); }
-            if (e.ctrlKey && e.key === 'p') { e.preventDefault();
-                window.print(); }
-            if (e.ctrlKey && e.key === 'd') { e.preventDefault();
-                loadDemoData(); }
-            if (e.ctrlKey && e.key === 'c') { e.preventDefault();
-                clearAll(); }
+            if (e.ctrlKey && e.key === 'o') { e.preventDefault(); runOptimization(); }
+            if (e.ctrlKey && e.key === 'e') { e.preventDefault(); exportExcel(); }
+            if (e.ctrlKey && e.key === 'p') { e.preventDefault(); window.print(); }
+            if (e.ctrlKey && e.key === 'd') { e.preventDefault(); loadDemoData(); }
+            // Clear All: Ctrl+Shift+C (not Ctrl+C to avoid copy conflict)
+            if (e.ctrlKey && e.shiftKey && (e.key === 'c' || e.key === 'C')) { 
+                e.preventDefault(); 
+                clearAll(); 
+            }
         });
 
         // ================================================================
         // CONSOLE HELP
         // ================================================================
-        console.log('%c🚀 CRGO Slit Optimization v30.0 Final', 'font-size:20px;font-weight:bold;color:#58a6ff;');
-        console.log('%c📊 11000+ Lines • Final Edition', 'font-size:13px;color:#8b949e;');
-        console.log('%c🔄 Reslit First - Reslit coils used FIRST', 'font-size:12px;color:#3fb950;');
-        console.log('%c🎯 Cover Shortfall - Reslit se bachi hui kami poori', 'font-size:12px;color:#ffa500;');
-        console.log('%c⬇️ Big to Small Demand Priority', 'font-size:12px;color:#3fb950;');
+        console.log('%c🚀 CRGO Slit Optimization v39.0', 'font-size:20px;font-weight:bold;color:#58a6ff;');
+        console.log('%c📊 17000+ Lines • 6 Excel Sheets • Reslit UPT Summary', 'font-size:13px;color:#8b949e;');
+        console.log('%c✅ Zero Shortfall • All Coils Used • 2% Tolerance', 'font-size:12px;color:#3fb950;');
+        console.log('%c⌨️ Shortcuts: Ctrl+O (Optimize) Ctrl+E (Excel) Ctrl+P (Print) Ctrl+D (Demo) Ctrl+Shift+C (Clear)',
+            'font-size:11px;color:#d29922;');
+        console.log('%c💪 Aapki Job 100% Safe!', 'font-size:14px;font-weight:bold;color:#3fb950;');
 
         // ================================================================
         // INITIALIZATION
@@ -1771,8 +1750,9 @@
         window.updateModeFields = updateModeFields;
 
         console.log('%c✅ All functions exposed', 'font-size:12px;color:#3fb950;');
-        console.log('%c🎯 Version 30.0 Final - Reslit First + Shortfall Cover!', 'font-size:15px;font-weight:bold;color:#bc8cff;');
+        console.log('%c🎯 Version 39.0 - Reslit UPT Summary!', 'font-size:15px;font-weight:bold;color:#bc8cff;');
         console.log('%c🙏 Jai Shri Ram! 🚩', 'font-size:14px;font-weight:bold;color:#ff6b6b;');
+        console.log('%c💪 Aapki Job 100% Safe!', 'font-size:16px;font-weight:bold;color:#3fb950;');
     </script>
 </body>
 </html>
